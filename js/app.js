@@ -551,8 +551,8 @@ document.querySelectorAll('.faq-entry').forEach(entry => {
   });
 });
 
-  /* ---------- FAQ en conversation : les questions de la liste deviennent des boutons de discussion ---------- */
-  (function faqChat() {
+  /* ---------- FAQ : liste de questions + grand panneau (les questions de la page servent de source) ---------- */
+  (function faqPanel() {
     const section = document.getElementById('faq');
     if (!section) return;
     const items = [...section.querySelectorAll('.faq-entry')].map(e => {
@@ -562,73 +562,66 @@ document.querySelectorAll('.faq-entry').forEach(entry => {
     const list = section.querySelector('.faq-list');
     if (!items.length || !list) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const TICKS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 13l4 4L14 7M10 15l2 2L21 7"/></svg>';
+    const pad = n => String(n + 1).padStart(2, '0');
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-    const now = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 
-    const chat = el('div', 'faq-chat');
-    const chips = el('ul', 'faq-chips');
-    chips.setAttribute('aria-label', 'Choisissez une question');
-    const win = el('div', 'chat-window');
-    const head = el('div', 'chat-head');
-    const logo = document.createElement('img');
-    logo.src = 'images/Code_A-Z_Logo-carre.webp'; logo.alt = ''; logo.width = 40; logo.height = 40;
-    const who = el('div'); who.append(el('strong', '', 'Code A-Z'), el('span', '', 'Réponses instantanées'));
-    head.append(logo, who);
-    const body = el('div', 'chat-body');
-    body.setAttribute('role', 'log'); body.setAttribute('aria-live', 'polite'); body.setAttribute('aria-label', 'Conversation');
-    const foot = el('div', 'chat-foot');
-    const more = document.createElement('a');
-    more.href = '#contact'; more.className = 'btn btn-outline btn-sm'; more.textContent = 'Écrivez-nous';
-    foot.append(el('span', '', 'Une autre question ?'), more);
-    win.append(head, body, foot);
-    chat.append(chips, win);
-    list.parentNode.insertBefore(chat, list);
+    const wrap = el('div', 'faq-md');
+    const tabs = el('div', 'faq-tabs');
+    tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-orientation', 'vertical'); tabs.setAttribute('aria-label', 'Questions fréquentes');
+    const panel = el('div', 'faq-panel');
+    panel.id = 'faq-panel'; panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0;
+    const body = el('div', 'fp-body');
+    const num = el('div', 'fp-n'), title = el('h3'), answer = el('p', 'fp-a');
+    body.append(num, title, answer);
+    const foot = el('div', 'fp-foot');
+    const next = el('button', 'btn btn-outline btn-sm', 'Question suivante \u2192'); next.type = 'button';
+    const ask = el('span'); ask.append('Une autre question ? ');
+    const contact = document.createElement('a'); contact.href = '#contact'; contact.textContent = 'Écrivez-nous';
+    ask.append(contact);
+    foot.append(next, ask);
+    panel.append(body, foot);
 
-    const scrollDown = () => body.scrollTo({ top: body.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
-    const bubble = (who, text, withTicks) => {
-      const m = el('div', 'chat-msg ' + who);
-      m.append(el('div', 'chat-bubble', text));
-      const t = el('div', 'chat-time'); t.append(document.createTextNode(now()));
-      if (withTicks) t.insertAdjacentHTML('beforeend', TICKS);
-      m.append(t);
-      body.append(m); scrollDown();
-      return m;
-    };
-    const typing = () => {
-      const m = el('div', 'chat-msg bot chat-typing');
-      const b = el('div', 'chat-bubble'); b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<i></i><i></i><i></i>';
-      m.append(b); body.append(m); scrollDown();
-      return m;
-    };
-
-    bubble('bot', 'Bonjour ! Choisissez une question dans la liste, je vous réponds tout de suite.');
-    let busy = false;
+    let current = 0;
     const buttons = items.map((it, i) => {
-      const li = document.createElement('li');
-      const b = el('button', 'faq-chip', it.q); b.type = 'button';
-      b.addEventListener('click', () => {
-        if (busy) return;
-        busy = true;
-        buttons.forEach(x => { x.disabled = true; x.classList.remove('current'); });
-        b.classList.add('asked', 'current');
-        bubble('me', it.q, true);
-        const pause = reduce ? 0 : 450;
-        const wait = reduce ? 0 : Math.min(500 + it.a.length * 5, 1500);
-        setTimeout(() => {
-          const dots = typing();
-          setTimeout(() => {
-            dots.remove();
-            bubble('bot', it.a);
-            buttons.forEach(x => { x.disabled = false; });
-            busy = false;
-          }, wait);
-        }, pause);
+      const b = el('button', 'faq-tab'); b.type = 'button'; b.id = 'faq-tab-' + i;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'faq-panel');
+      b.append(el('span', 'fn', pad(i)), document.createTextNode(it.q), el('span', 'fa', '\u2192'));
+      b.addEventListener('click', () => show(i, true));
+      b.addEventListener('keydown', e => {
+        const k = { ArrowDown: 1, ArrowUp: -1, Home: -items.length, End: items.length }[e.key];
+        if (k === undefined) return;
+        e.preventDefault();
+        const to = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + k + items.length) % items.length;
+        show(to, false); buttons[to].focus();
       });
-      li.append(b); chips.append(li);
+      tabs.append(b);
       return b;
     });
-    section.classList.add('faq-chat-on');
+
+    function fill(i) {
+      num.textContent = 'Question ' + pad(i) + ' sur ' + items.length;
+      title.textContent = items[i].q;
+      answer.textContent = items[i].a;
+      panel.setAttribute('aria-labelledby', 'faq-tab-' + i);
+      buttons.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    }
+    function show(i, fromClick) {
+      if (i === current && !fromClick) return;
+      current = i;
+      const small = window.matchMedia('(max-width: 900px)').matches;
+      if (reduce) { fill(i); }
+      else {
+        panel.classList.add('swap');
+        setTimeout(() => { fill(i); panel.classList.remove('swap'); }, 180);
+      }
+      if (small && fromClick) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    }
+    next.addEventListener('click', () => show((current + 1) % items.length, true));
+
+    fill(0);
+    wrap.append(tabs, panel);
+    list.parentNode.insertBefore(wrap, list);
+    section.classList.add('faq-on');
   })();
 
   /* ---------- Onglets contact (formulaire / réponse rapide) ---------- */
