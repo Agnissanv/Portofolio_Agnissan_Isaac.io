@@ -498,6 +498,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---------- Offres « stores » : ouverture de l'onglet et message pré-rempli ---------- */
+  document.querySelectorAll('[data-open-pricing]').forEach(link => {
+    link.addEventListener('click', () => {
+      const tab = document.querySelector(`[data-pricing="${link.dataset.openPricing}"]`);
+      if (tab) tab.click();
+    });
+  });
+  const prefillTargets = [document.getElementById('message'), document.getElementById('quickMessage')].filter(Boolean);
+  prefillTargets.forEach(el => el.addEventListener('input', () => { delete el.dataset.prefill; }));
+  document.querySelectorAll('[data-message]').forEach(link => {
+    link.addEventListener('click', () => {
+      prefillTargets.forEach(el => {
+        if (!el.value.trim() || el.dataset.prefill === '1') { el.value = link.dataset.message; el.dataset.prefill = '1'; }
+      });
+    });
+  });
+
   /* ---------- Filtre des tarifs ---------- */
   const pricingBtns = document.querySelectorAll('[data-pricing]');
   pricingBtns.forEach(btn => {

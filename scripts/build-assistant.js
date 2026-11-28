@@ -31,11 +31,12 @@ const persona = readJson('assistant/persona.json');
 const index = read('index.html');
 
 // ---------------------------------------------------------------- Tarifs (index.html)
-const PANEL_LABEL = { web: 'développement web (sites)', design: 'design graphique', app: 'applications' };
+const PANEL_LABEL = { web: 'développement web (sites)', design: 'design graphique', app: 'applications', stores: 'comptes développeurs Google Play et App Store' };
 const PANEL_KW = {
   web: 'site web vitrine site internet creation de site developpement web tarif prix cout combien devis budget fcfa starter business elite',
   design: 'design graphique logo flyer affiche identite visuelle charte graphique tarif prix cout combien fcfa',
-  app: 'application appli mobile app tarif prix cout combien fcfa mvp back-end'
+  app: 'application appli mobile app tarif prix cout combien fcfa mvp back-end',
+  stores: 'google play console play store apple developer app store compte developpeur ouverture compte publier publication application android ios iphone d-u-n-s duns tarif prix cout combien fcfa decollage android presence apple double store'
 };
 const panels = index.split('<div class="pricing-panel').slice(1);
 panels.forEach((block) => {
@@ -48,8 +49,9 @@ panels.forEach((block) => {
     const items = [...c.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => clean(m[1]));
     return { plan, amount, desc, items };
   });
-  const note = clean((block.match(/class="pricing-note[^"]*">([\s\S]*?)<\/p>/) || [])[1]);
-  const text = plans.map((p) => `${p.plan} — ${p.amount} : ${p.desc} Inclus : ${p.items.slice(0, 5).join(', ')}.`).join(' ') + (note ? ' ' + note : '');
+  const note = [...block.matchAll(/class="pricing-note[^"]*">([\s\S]*?)<\/p>/g)].map((m) => clean(m[1])).join(' ');
+  const addons = clean((block.match(/class="addons[^"]*">([\s\S]*?)<\/ul>/) || [])[1]);
+  const text = plans.map((p) => `${p.plan} — ${p.amount} : ${p.desc} Inclus : ${p.items.slice(0, 5).join(', ')}.`).join(' ') + (addons ? ' ' + addons + '.' : '') + (note ? ' ' + note : '');
   if (key === 'web' && note) add({ id: 'info-hebergement', type: 'faq', title: 'Hébergement et nom de domaine', text: note, url: '/#tarifs', keywords: 'hebergement nom de domaine renouvellement annee inclus site en ligne' });
   add({ id: 'prix-' + key, type: 'price', title: `Tarifs : ${PANEL_LABEL[key]}`, text, plans: plans.map((p) => ({ plan: p.plan, amount: p.amount, desc: p.desc })), note, url: '/#tarifs', keywords: PANEL_KW[key] + ' ' + plans.map((p) => p.plan).join(' ') });
 });
@@ -69,6 +71,8 @@ panels.forEach((block) => {
 [...index.matchAll(/<div class="service-card">[\s\S]*?<h4>([\s\S]*?)<\/h4>\s*<p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
   add({ id: 'service-' + i, type: 'service', title: clean(m[1]), text: clean(m[2]), url: '/#services', keywords: 'service prestation offre que faites-vous' });
 });
+
+add({ id: 'service-stores', type: 'service', title: "Publier votre application sur Google Play et l'App Store", text: "Ouverture, configuration et préparation de vos comptes développeurs Google Play Console et Apple Developer, à votre nom : vous restez propriétaire de votre application. Les frais officiels de Google et d'Apple sont payés par vous. Formules à 35 000, 65 000 et 120 000 FCFA. Aucune garantie d'acceptation : Apple et Google décident seuls.", url: '/#services', keywords: 'google play console apple developer compte developpeur publier application play store app store android ios d-u-n-s' });
 
 // ---------------------------------------------------------------- Pages du site (texte écrit à la main, stable)
 const pages = [
