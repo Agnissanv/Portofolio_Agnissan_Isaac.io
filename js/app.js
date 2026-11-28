@@ -551,6 +551,86 @@ document.querySelectorAll('.faq-entry').forEach(entry => {
   });
 });
 
+  /* ---------- FAQ en conversation : les questions de la liste deviennent des boutons de discussion ---------- */
+  (function faqChat() {
+    const section = document.getElementById('faq');
+    if (!section) return;
+    const items = [...section.querySelectorAll('.faq-entry')].map(e => {
+      const q = e.querySelector('.faq-entry-q h4'), a = e.querySelector('.faq-entry-a p');
+      return q && a ? { q: q.textContent.trim(), a: a.textContent.trim() } : null;
+    }).filter(Boolean);
+    const list = section.querySelector('.faq-list');
+    if (!items.length || !list) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const TICKS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 13l4 4L14 7M10 15l2 2L21 7"/></svg>';
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const now = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+    const chat = el('div', 'faq-chat');
+    const chips = el('ul', 'faq-chips');
+    chips.setAttribute('aria-label', 'Choisissez une question');
+    const win = el('div', 'chat-window');
+    const head = el('div', 'chat-head');
+    const logo = document.createElement('img');
+    logo.src = 'images/Code_A-Z_Logo-carre.webp'; logo.alt = ''; logo.width = 40; logo.height = 40;
+    const who = el('div'); who.append(el('strong', '', 'Code A-Z'), el('span', '', 'Réponses instantanées'));
+    head.append(logo, who);
+    const body = el('div', 'chat-body');
+    body.setAttribute('role', 'log'); body.setAttribute('aria-live', 'polite'); body.setAttribute('aria-label', 'Conversation');
+    const foot = el('div', 'chat-foot');
+    const more = document.createElement('a');
+    more.href = '#contact'; more.className = 'btn btn-outline btn-sm'; more.textContent = 'Écrivez-nous';
+    foot.append(el('span', '', 'Une autre question ?'), more);
+    win.append(head, body, foot);
+    chat.append(chips, win);
+    list.parentNode.insertBefore(chat, list);
+
+    const scrollDown = () => body.scrollTo({ top: body.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+    const bubble = (who, text, withTicks) => {
+      const m = el('div', 'chat-msg ' + who);
+      m.append(el('div', 'chat-bubble', text));
+      const t = el('div', 'chat-time'); t.append(document.createTextNode(now()));
+      if (withTicks) t.insertAdjacentHTML('beforeend', TICKS);
+      m.append(t);
+      body.append(m); scrollDown();
+      return m;
+    };
+    const typing = () => {
+      const m = el('div', 'chat-msg bot chat-typing');
+      const b = el('div', 'chat-bubble'); b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<i></i><i></i><i></i>';
+      m.append(b); body.append(m); scrollDown();
+      return m;
+    };
+
+    bubble('bot', 'Bonjour ! Choisissez une question dans la liste, je vous réponds tout de suite.');
+    let busy = false;
+    const buttons = items.map((it, i) => {
+      const li = document.createElement('li');
+      const b = el('button', 'faq-chip', it.q); b.type = 'button';
+      b.addEventListener('click', () => {
+        if (busy) return;
+        busy = true;
+        buttons.forEach(x => { x.disabled = true; x.classList.remove('current'); });
+        b.classList.add('asked', 'current');
+        bubble('me', it.q, true);
+        const pause = reduce ? 0 : 450;
+        const wait = reduce ? 0 : Math.min(500 + it.a.length * 5, 1500);
+        setTimeout(() => {
+          const dots = typing();
+          setTimeout(() => {
+            dots.remove();
+            bubble('bot', it.a);
+            buttons.forEach(x => { x.disabled = false; });
+            busy = false;
+          }, wait);
+        }, pause);
+      });
+      li.append(b); chips.append(li);
+      return b;
+    });
+    section.classList.add('faq-chat-on');
+  })();
+
   /* ---------- Onglets contact (formulaire / réponse rapide) ---------- */
   const contactTabBtns = document.querySelectorAll('.contact-tab-btn');
   contactTabBtns.forEach(btn => {

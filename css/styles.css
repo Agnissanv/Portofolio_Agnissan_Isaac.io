@@ -908,3 +908,52 @@ footer{ border-top:1px solid var(--line); padding:70px 0 30px; margin-top:60px; 
 .addons li strong{ font-weight:600; white-space:nowrap; color:var(--accent); font-size:13px; }
 @media (max-width:560px){ .addons{ padding:22px 20px; } .addons li{ flex-direction:column; gap:4px; } .addons li em{ display:block; } }
 .pricing-panel[data-panel="stores"] .pricing-note{ max-width:760px; }
+
+/* ---------- FAQ en conversation (style messagerie) ---------- */
+#faq.faq-chat-on .faq-list{ display:none; }
+.faq-chat{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:40px; align-items:start; }
+.faq-chips{ display:flex; flex-wrap:wrap; gap:10px; }
+.faq-chip{
+  font-family:'Montserrat',sans-serif; font-weight:500; font-size:13.5px; line-height:1.4; text-align:left; color:var(--text);
+  background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:12px 18px;
+  transition:border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.faq-chip:hover{ border-color:var(--accent); transform:translateY(-1px); }
+.faq-chip:disabled{ cursor:progress; opacity:.7; transform:none; }
+.faq-chip.asked{ border-color:var(--line-strong); }
+.faq-chip.current{ background:color-mix(in srgb, var(--accent) 12%, var(--surface)); border-color:var(--accent); }
+.chat-window{ display:flex; flex-direction:column; height:600px; border:1px solid var(--line); border-radius:24px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow-md); }
+.chat-head{ display:flex; align-items:center; gap:14px; padding:16px 22px; background:#181816; color:#fff; flex:none; }
+.chat-head img{ width:40px; height:40px; border-radius:50%; object-fit:cover; background:#fff; }
+.chat-head strong{ display:block; font-family:'Montserrat',sans-serif; font-weight:600; font-size:15px; letter-spacing:0.01em; }
+.chat-head span{ display:block; font-size:12px; color:rgba(255,255,255,0.65); }
+.chat-body{
+  flex:1; overflow-y:auto; padding:22px; display:flex; flex-direction:column; gap:12px; scroll-behavior:smooth;
+  background:var(--bg); background:color-mix(in srgb, var(--line) 45%, var(--bg));
+}
+.chat-msg{ max-width:84%; display:flex; flex-direction:column; gap:4px; animation:chatIn .35s var(--ease) both; }
+.chat-msg.me{ align-self:flex-end; align-items:flex-end; }
+.chat-msg.bot{ align-self:flex-start; align-items:flex-start; }
+.chat-bubble{ padding:12px 16px; border-radius:16px; font-size:14px; line-height:1.6; color:var(--text); }
+.chat-msg.bot .chat-bubble{ background:var(--surface); border:1px solid var(--line); border-bottom-left-radius:4px; }
+.chat-msg.me .chat-bubble{ background:color-mix(in srgb, var(--accent) 16%, var(--surface)); border:1px solid color-mix(in srgb, var(--accent) 28%, var(--line)); border-bottom-right-radius:4px; font-weight:500; }
+.chat-time{ display:flex; align-items:center; gap:5px; font-size:10.5px; color:var(--muted-2); padding:0 4px; }
+.chat-time svg{ width:14px; height:14px; color:var(--ok); }
+.chat-typing .chat-bubble{ display:flex; gap:5px; align-items:center; padding:15px 18px; }
+.chat-typing .chat-bubble i{ width:7px; height:7px; border-radius:50%; background:var(--muted-2); animation:chatDot 1.1s infinite ease-in-out; }
+.chat-typing .chat-bubble i:nth-child(2){ animation-delay:.15s; }
+.chat-typing .chat-bubble i:nth-child(3){ animation-delay:.3s; }
+.chat-foot{ flex:none; padding:14px 22px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface); }
+.chat-foot span{ font-size:12.5px; color:var(--muted); }
+@keyframes chatIn{ from{ opacity:0; transform:translateY(10px) scale(.97); } to{ opacity:1; transform:none; } }
+@keyframes chatDot{ 0%,60%,100%{ transform:translateY(0); opacity:.5; } 30%{ transform:translateY(-5px); opacity:1; } }
+@media (max-width:900px){
+  .faq-chat{ grid-template-columns:minmax(0,1fr); gap:18px; }
+  .faq-chips{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x proximity; }
+  .faq-chips li{ flex:none; max-width:78vw; scroll-snap-align:start; }
+  .faq-chip{ width:max-content; max-width:78vw; }
+  .chat-window{ height:480px; border-radius:20px; }
+  .chat-msg{ max-width:92%; }
+  .chat-foot span{ display:none; }
+  .chat-foot{ justify-content:center; }
+}
