@@ -20,8 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="192x192" href="/pistol-battle/images/icon-192.png">
 <link rel="apple-touch-icon" href="/pistol-battle/images/icon-192.png">
-<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -74,7 +73,7 @@
     padding:12px 20px; border-radius:12px; font-size:13px; line-height:1.25; }
   .pb-store b{ display:block; color:var(--pb-ink); font-weight:500; font-size:14px; }
   .pb-store svg{ width:22px; height:22px; flex:none; }
-  .pb-trust{ display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:24px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--pb-muted); }
+  .pb-trust{ display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:24px; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; color:var(--pb-muted); }
   .pb-trust span::before{ content:"●"; color:#4ade80; margin-right:7px; font-size:8px; vertical-align:2px; }
 
   .pb-phones{ position:relative; height:560px; }
@@ -95,12 +94,12 @@
   .pb-gallery{ display:grid; grid-auto-flow:column; grid-auto-columns:270px; gap:20px; overflow-x:auto; padding:6px 2px 18px; scroll-snap-type:x mandatory; }
   .pb-shot{ scroll-snap-align:start; margin:0; }
   .pb-shot img{ width:100%; height:auto; border-radius:24px; border:6px solid #05070d; display:block; background:#05070d; }
-  .pb-shot figcaption{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--pb-muted); margin-top:10px; text-align:center; }
+  .pb-shot figcaption{ font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; color:var(--pb-muted); margin-top:10px; text-align:center; }
 
   .pb-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; counter-reset:step; }
   .pb-step{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:24px; }
   .pb-step::before{ counter-increment:step; content:counter(step); display:inline-grid; place-items:center; width:34px; height:34px;
-    border-radius:50%; background:var(--accent); color:#fff; font-family:'JetBrains Mono',monospace; font-size:14px; }
+    border-radius:50%; background:var(--accent); color:#fff; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:14px; }
   .pb-step h3{ font-size:1.05rem; margin:14px 0 8px; }
   .pb-step p{ font-size:14px; line-height:1.65; }
   .pb-tips{ margin-top:34px; display:grid; grid-template-columns:repeat(2,1fr); gap:12px 34px; }
@@ -115,7 +114,7 @@
 
   .pb-news{ border-left:3px solid var(--accent); padding:4px 0 4px 22px; }
   .pb-news h3{ font-size:1.1rem; }
-  .pb-news .date{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted-2); }
+  .pb-news .date{ font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; color:var(--muted-2); }
   .pb-news ul{ margin:12px 0 0 18px; list-style:disc; }
   .pb-news li{ font-size:14.5px; line-height:1.7; margin-bottom:4px; }
 
@@ -125,8 +124,8 @@
   .pb-agency p{ margin-top:14px; font-size:15px; line-height:1.7; }
   .pb-agency .pb-actions{ margin-top:24px; }
   .pb-stack{ display:flex; flex-wrap:wrap; gap:8px; }
-  .pb-stack span{ font-family:'JetBrains Mono',monospace; font-size:11.5px; border:1px solid var(--line-strong); border-radius:var(--radius-full); padding:6px 12px; color:var(--text); }
-  .pb-stack-title{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+  .pb-stack span{ font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; border:1px solid var(--line-strong); border-radius:var(--radius-full); padding:6px 12px; color:var(--text); }
+  .pb-stack-title{ font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
 
   @media (max-width:980px){
     .pb-hero .container{ grid-template-columns:1fr; }
@@ -176,7 +175,7 @@
   <div class="container">
     <div>
       <div class="eyebrow"><span class="dot"></span>Un jeu Code A-Z · Android et navigateur</div>
-      <img class="logo-game" src="/pistol-battle/images/logo.webp" alt="Pistol Battle" width="1400" height="640">
+      <img class="logo-game" src="/pistol-battle/images/logo-920.webp" srcset="/pistol-battle/images/logo-640.webp 640w, /pistol-battle/images/logo-920.webp 920w" sizes="(max-width:500px) calc(100vw - 44px), 460px" alt="Pistol Battle" width="1400" height="640" fetchpriority="high">
       <h1 id="pb-title">Un toucher. Un tir. <em>Un saut.</em></h1>
       <p class="lead">Pistol Battle est un duel de pistolets où chaque toucher fait tirer ton arme et la propulse dans le sens de la flèche. Enchaîne les niveaux à l'infini, affronte les boss, relève le défi du jour… ou défie un ami sur le même téléphone.</p>
       <div class="pb-actions">
@@ -194,8 +193,8 @@
       </div>
     </div>
     <div class="pb-phones" aria-hidden="true">
-      <div class="pb-phone one"><img src="/images/projets/app/pistol-battle/3.webp" alt="" width="720" height="1280"></div>
-      <div class="pb-phone two"><img src="/images/projets/app/pistol-battle/4.webp" alt="" width="720" height="1280"></div>
+      <div class="pb-phone one"><img src="/pistol-battle/images/ecran-3-480.webp" fetchpriority="low" alt="" width="720" height="1280"></div>
+      <div class="pb-phone two"><img src="/pistol-battle/images/ecran-4-480.webp" fetchpriority="low" alt="" width="720" height="1280"></div>
     </div>
   </div>
 </section>

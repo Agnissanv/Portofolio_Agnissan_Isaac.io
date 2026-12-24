@@ -57,7 +57,7 @@ panels.forEach((block) => {
 });
 
 // ---------------------------------------------------------------- FAQ (index.html)
-[...index.matchAll(/<button class="faq-entry-q"[\s\S]*?<h4>([\s\S]*?)<\/h4>[\s\S]*?<div class="faq-entry-a"><p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
+[...index.matchAll(/<button class="faq-entry-q"[\s\S]*?<h3>([\s\S]*?)<\/h3>[\s\S]*?<div class="faq-entry-a"><p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
   const q = clean(m[1]);
   const extra = [[/temps|d[ée]lai/i, 'delai duree livraison rapide combien de temps'], [/satisfait/i, 'remboursement garantie insatisfait probleme'], [/vraiment [àa] moi|appartient/i, 'propriete appartient proprietaire droits code source domaine hebergement'], [/pay|avance/i, 'acompte paiement avance 50 pourcent solde'], [/modifier|moi-m[êe]me/i, 'modifier autonome autonomie formation prise en main'], [/hors de|l.international/i, 'etranger international distance afrique diaspora']]
     .filter(([re]) => re.test(q)).map(([, k]) => k).join(' ');
@@ -65,10 +65,10 @@ panels.forEach((block) => {
 });
 
 // ---------------------------------------------------------------- Méthode et services
-[...index.matchAll(/<div class="process-step">[\s\S]*?<h4>([\s\S]*?)<\/h4>\s*<p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
+[...index.matchAll(/<div class="process-step">[\s\S]*?<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
   add({ id: 'etape-' + i, type: 'process', title: `Étape ${i + 1} : ${clean(m[1])}`, text: clean(m[2]), url: '/#methode', keywords: 'methode etape processus deroulement comment ca se passe projet demarche' });
 });
-[...index.matchAll(/<div class="service-card">[\s\S]*?<h4>([\s\S]*?)<\/h4>\s*<p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
+[...index.matchAll(/<div class="service-card">[\s\S]*?<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
   add({ id: 'service-' + i, type: 'service', title: clean(m[1]), text: clean(m[2]), url: '/#services', keywords: 'service prestation offre que faites-vous' });
 });
 

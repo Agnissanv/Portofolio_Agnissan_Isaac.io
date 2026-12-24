@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="thumb"><img src="${p.thumb}" alt="Aperçu du projet ${p.title} — ${p.categoryLabel}" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="cat">${p.categoryLabel}</div>
-          <h4>${p.title}</h4>
+          <h3>${p.title}</h3>
           <p class="pitch">${p.pitch}</p>
         </div>
       </article>
@@ -603,7 +603,7 @@ document.querySelectorAll('.faq-entry').forEach(entry => {
     const section = document.getElementById('faq');
     if (!section) return;
     const items = [...section.querySelectorAll('.faq-entry')].map(e => {
-      const q = e.querySelector('.faq-entry-q h4'), a = e.querySelector('.faq-entry-a p');
+      const q = e.querySelector('.faq-entry-q h3'), a = e.querySelector('.faq-entry-a p');
       return q && a ? { q: q.textContent.trim(), a: a.textContent.trim() } : null;
     }).filter(Boolean);
     const list = section.querySelector('.faq-list');

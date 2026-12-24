@@ -52,8 +52,8 @@ function pageTemplate(ebook) {
   }
   .book-cover img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .book-cover svg{ width:34px; margin-bottom:20px; position:relative; z-index:1; }
-  .book-cover .tag{ font-family:'Montserrat',sans-serif; font-size:10px; color:#E0454F; letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; position:relative; z-index:1; }
-  .book-cover h3{ color:#EDEDEA; font-size:1.25rem; line-height:1.3; position:relative; z-index:1; }
+  .book-cover .tag{ font-family:'Montserrat',sans-serif; font-size:12px; color:#E0454F; letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; position:relative; z-index:1; }
+  .book-cover h2{ font-weight:600; color:#EDEDEA; font-size:1.25rem; line-height:1.3; position:relative; z-index:1; }
 
   .form-card{
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
@@ -126,7 +126,7 @@ function pageTemplate(ebook) {
     ${ebook.cover ? `<img src="../${ebook.cover}" alt="Couverture du guide : ${ebook.title}">` : `
     <svg viewBox="0 0 100 100" fill="none"><path d="M15 20 L55 50 L15 80" stroke="#EDEDEA" stroke-width="9" stroke-linecap="square"/><path d="M30 30 L62 50 L30 70" stroke="#E0454F" stroke-width="7" stroke-linecap="square"/></svg>
     <div class="tag">Guide gratuit</div>
-    <h3>${ebook.title}</h3>`}
+    <h2>${ebook.title}</h2>`}
   </div>
 
   <div class="form-card">
@@ -196,7 +196,7 @@ function pageTemplate(ebook) {
 
     <div class="success-state" id="successState">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
-      <h3>C'est envoyé !</h3>
+      <h2>C'est envoyé !</h2>
       <p style="font-size:13.5px; color:var(--muted);">Vérifiez votre boîte mail (et vos spams) dans quelques minutes.</p>
     </div>
   </div>

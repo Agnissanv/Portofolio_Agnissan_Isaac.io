@@ -21,7 +21,7 @@ function jobTemplate(job) {
           ${group.items.map(item => `
           <div class="faq-item">
             <button class="faq-question" type="button">
-              <h4>${item.q}</h4>
+              <h3>${item.q}</h3>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer"><p>${item.a}</p></div>
@@ -96,7 +96,7 @@ function jobTemplate(job) {
     width:100%; background:none; border:none; text-align:left; padding:18px 20px;
     display:flex; align-items:center; justify-content:space-between; gap:16px;
   }
-  .faq-question h4{ font-family:'Montserrat',sans-serif; font-weight:400; font-size:14.5px; color:var(--text); }
+  .faq-question h3{ line-height:1.5; font-family:'Montserrat',sans-serif; font-weight:400; font-size:14.5px; color:var(--text); }
   .faq-icon{ color:var(--accent); font-size:18px; flex:none; transition:transform .3s ease; }
   .faq-item.open .faq-icon{ transform:rotate(45deg); }
   .faq-answer{ max-height:0; opacity:0; overflow:hidden; transition:all .3s ease; padding:0 20px; }
