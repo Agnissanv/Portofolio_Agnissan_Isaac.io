@@ -9,6 +9,7 @@
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <script defer src="/js/consent.js"></script>
+<script defer src="/js/nav.js"></script>
 <script defer src="/js/push.js"></script>
 <script defer src="/js/assistant.js"></script>
 <script defer src="/js/mesh-flow.js"></script>
@@ -110,6 +111,35 @@
 </div>
 
 <div class="container">
+  <div class="blog-controls">
+    <input type="search" class="search-input" id="searchInput" aria-label="Rechercher un article" placeholder="Rechercher un article...">
+    <div class="tag-filters" id="tagFilters"><!--STATIC:tags-->
+<button class="tag-filter-btn active" data-tag="all">Tous les sujets</button>
+<button class="tag-filter-btn" data-tag="E-commerce">E-commerce</button>
+<button class="tag-filter-btn" data-tag="SaaS">SaaS</button>
+<button class="tag-filter-btn" data-tag="Entrepreneuriat">Entrepreneuriat</button>
+<button class="tag-filter-btn" data-tag="Jeu mobile">Jeu mobile</button>
+<button class="tag-filter-btn" data-tag="Côte d'Ivoire">Côte d'Ivoire</button>
+<button class="tag-filter-btn" data-tag="Intelligence artificielle">Intelligence artificielle</button>
+<button class="tag-filter-btn" data-tag="Business">Business</button>
+<button class="tag-filter-btn" data-tag="SEO">SEO</button>
+<button class="tag-filter-btn" data-tag="Design">Design</button>
+<button class="tag-filter-btn" data-tag="Conseils">Conseils</button>
+<button class="tag-filter-btn" data-tag="Tarifs">Tarifs</button>
+<button class="tag-filter-btn" data-tag="Freelance">Freelance</button>
+<button class="tag-filter-btn" data-tag="Performance">Performance</button>
+<button class="tag-filter-btn" data-tag="Carrière">Carrière</button>
+<button class="tag-filter-btn" data-tag="Apprentissage">Apprentissage</button>
+<button class="tag-filter-btn" data-tag="Outils">Outils</button>
+<button class="tag-filter-btn" data-tag="Bien-être">Bien-être</button>
+<!--/STATIC:tags--></div>
+  </div>
+  <div id="featuredSlot"><!--STATIC:featured-->
+<a href="blog/shopkeva-futur-shopify-africain-boutique-en-ligne.html" class="featured-post" data-slug="shopkeva-futur-shopify-africain-boutique-en-ligne">
+<div class="cover"><img src="images/blog/shopkeva-futur-shopify-africain-boutique-en-ligne/cover-thumb.webp" alt="Illustration de l'article : ShopKeva : et si le futur Shopify était africain ?" fetchpriority="high" decoding="async"></div>
+<div class="body"><div class="label">Dernier article</div><h2>ShopKeva : et si le futur Shopify était africain ?</h2><p>Boutique en ligne depuis le téléphone, Mobile Money, paiement à la livraison, commandes WhatsApp, zéro commission : pourquoi ShopKeva peut changer la vente en ligne en Afrique.</p><div class="meta">23 décembre 2026</div></div>
+</a>
+<!--/STATIC:featured--></div>
   <aside class="push-cta" data-push-cta hidden>
     <div class="push-cta-main">
       <div class="push-cta-text"><strong>Recevez chaque nouvel article</strong><span>Une notification par article, environ une fois par semaine ou deux.</span></div>
@@ -117,11 +147,6 @@
     </div>
     <p class="push-cta-done" hidden>✓ C’est fait : vous serez prévenu à chaque nouveauté. Vous pouvez vous désabonner en bas de page.</p>
   </aside>
-  <div class="blog-controls">
-    <input type="search" class="search-input" id="searchInput" aria-label="Rechercher un article" placeholder="Rechercher un article...">
-    <div class="tag-filters" id="tagFilters"></div>
-  </div>
-  <div id="featuredSlot"></div>
   <div class="post-grid" id="postGrid">
     <!--STATIC:posts-->
 <noscript>
@@ -205,8 +230,10 @@
       posts = posts.filter(p => p.title.toLowerCase().includes(query));
     }
 
-    featuredSlot.innerHTML = featured ? `
-      <a href="blog/${featured.slug}.html" class="featured-post">
+    // Déjà écrit dans la page au chargement : on ne le redessine pas
+    const shown = featuredSlot.querySelector('.featured-post');
+    if (!(featured && shown && shown.dataset.slug === featured.slug)) featuredSlot.innerHTML = featured ? `
+      <a href="blog/${featured.slug}.html" class="featured-post" data-slug="${featured.slug}">
         ${featured.cover ? `<div class="cover"><img src="${featured.thumb || featured.cover}" alt="Illustration de l'article : ${featured.title}" fetchpriority="high" decoding="async"></div>` : ''}
         <div class="body">
           <div class="label">Dernier article</div>

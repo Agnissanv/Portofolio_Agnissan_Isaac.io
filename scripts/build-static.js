@@ -51,6 +51,17 @@ ${posts.map(p => `<li><a href="blog/${esc(p.slug)}.html">${esc(p.title)}</a> —
 </ul>
 </noscript>`);
 
+// Dernier article et filtres : présents dès le chargement, pour que la page ne saute pas
+if (posts.length) {
+  const f = posts[0];
+  inject('blog.html', 'featured', `<a href="blog/${esc(f.slug)}.html" class="featured-post" data-slug="${esc(f.slug)}">
+${f.cover ? `<div class="cover"><img src="${esc(f.thumb || f.cover)}" alt="Illustration de l'article : ${esc(f.title)}" fetchpriority="high" decoding="async"></div>` : ''}
+<div class="body"><div class="label">Dernier article</div><h2>${esc(f.title)}</h2><p>${esc(f.excerpt)}</p><div class="meta">${esc(f.dateLabel)}</div></div>
+</a>`);
+  const tags = [...new Set(posts.flatMap(p => p.tags || []))];
+  inject('blog.html', 'tags', ['<button class="tag-filter-btn active" data-tag="all">Tous les sujets</button>', ...tags.map(t => `<button class="tag-filter-btn" data-tag="${esc(t)}">${esc(t)}</button>`)].join('\n'));
+}
+
 // --- Ressources ---
 const ebooks = readJson('ressources/ebooks.json');
 inject('ressources.html', 'ebooks', `<noscript>

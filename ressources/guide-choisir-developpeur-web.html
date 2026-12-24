@@ -14,6 +14,7 @@
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/styles.css">
 <script defer src="/js/consent.js"></script>
+<script defer src="/js/nav.js"></script>
 <script defer src="/js/push.js"></script>
 <script defer src="/js/assistant.js"></script>
 <script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
@@ -119,12 +120,13 @@
       <div class="form-step active" data-step="1">
         <div class="field">
           <label for="fullname">Votre nom</label>
-          <input type="text" id="fullname" autocomplete="name" required>
+          <input type="text" id="fullname" autocomplete="name" aria-describedby="nameError" required>
+          <div class="field-error" id="nameError" role="alert">Merci d'indiquer votre nom.</div>
         </div>
         <div class="field">
           <label for="email">Votre email</label>
-          <input type="email" id="email" autocomplete="email" required>
-          <div class="field-error" id="emailError" role="alert">Merci d'entrer une adresse email valide.</div>
+          <input type="email" id="email" autocomplete="email" aria-describedby="emailError" required>
+          <div class="field-error" id="emailError" role="alert">Cette adresse semble incomplète. Exemple : nom@gmail.com</div>
         </div>
         <div class="form-nav">
           <span></span>
@@ -164,6 +166,7 @@
         <p style="font-size:14px; color:var(--muted); line-height:1.7;">Le guide vous sera envoyé automatiquement par email dans les prochaines minutes.</p>
         <div class="field-consent"><input type="checkbox" id="consentEbook" required><label for="consentEbook">J'accepte que mon nom et mon e-mail soient utilisés pour m'envoyer ce guide, comme expliqué dans la <a href="../politique-confidentialite.html">politique de confidentialité</a>. Ils ne sont pas conservés après l'envoi.</label></div>
         <div class="field-consent"><input type="checkbox" id="consentNewsletter"><label for="consentNewsletter">(Facultatif) Je souhaite aussi recevoir occasionnellement des conseils par e-mail. Je peux me désinscrire à tout moment. Mes réponses facultatives de l'étape 2 ne sont conservées que si je coche cette case.</label></div>
+        <div class="field-error" id="sendError" role="alert"></div>
         <div class="form-nav">
           <button type="button" class="btn-back" id="toStep2b">← Retour</button>
           <button type="submit" class="btn btn-primary" id="submitBtn">Recevoir mon ebook gratuitement</button>
@@ -224,15 +227,38 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   }
 
+  // Affiche ou retire l'erreur du champ concerné, et de lui seul
+  function markField(id, errorId, ok) {
+    document.getElementById(errorId).classList.toggle('show', !ok);
+    document.getElementById(id).setAttribute('aria-invalid', String(!ok));
+  }
+  ['fullname', 'email'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      if (el.getAttribute('aria-invalid') !== 'true') return;
+      if (id === 'fullname') markField(id, 'nameError', el.value.trim().length >= 2);
+      else markField(id, 'emailError', isValidEmail(el.value.trim()));
+    });
+  });
+  // Touche Entrée : passer à l'étape suivante au lieu d'envoyer le formulaire incomplet
+  document.getElementById('ebookForm').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    const step = document.querySelector('.form-step.active').dataset.step;
+    if (step === '3') return;
+    e.preventDefault();
+    document.getElementById(step === '1' ? 'toStep2' : 'toStep3').click();
+  });
+
   document.getElementById('toStep2').addEventListener('click', () => {
     const name = document.getElementById('fullname').value.trim();
     const email = document.getElementById('email').value.trim();
-    const errorEl = document.getElementById('emailError');
-    if (!name || !isValidEmail(email)) {
-      errorEl.classList.add('show');
+    const nameOk = name.length >= 2, emailOk = isValidEmail(email);
+    markField('fullname', 'nameError', nameOk);
+    markField('email', 'emailError', emailOk);
+    if (!nameOk || !emailOk) {
+      document.getElementById(nameOk ? 'email' : 'fullname').focus();
       return;
     }
-    errorEl.classList.remove('show');
     formData.fullname = name;
     formData.email = email;
     showStep(2);
@@ -275,12 +301,17 @@
     const submitBtn = document.getElementById('submitBtn');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Envoi en cours…';
+    const sendError = document.getElementById('sendError');
+    sendError.classList.remove('show');
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 20000);
 
     try {
       const res = await fetch('/api/send-ebook', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
+        signal: ctl.signal
       });
       if (!res.ok) throw new Error('Erreur serveur');
 
@@ -289,7 +320,12 @@
     } catch (err) {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Réessayer';
-      alert("Une erreur est survenue. Réessayez, ou écrivez-moi directement à contact.codeaz@gmail.com.");
+      sendError.textContent = ctl.signal.aborted
+        ? "Nous n'avons pas reçu de confirmation : la connexion est peut-être trop lente. Regardez votre boîte mail, puis réessayez si besoin."
+        : "Le guide n'a pas pu être envoyé. Réessayez, ou écrivez-nous à contact.codeaz@gmail.com.";
+      sendError.classList.add('show');
+    } finally {
+      clearTimeout(timer);
     }
   });
 </script>

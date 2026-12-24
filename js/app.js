@@ -66,19 +66,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 5000);
   }
 
-  /* ---------- Menu mobile ---------- */
-  const burgerBtn = document.getElementById('burgerBtn');
-  const closeMenu = document.getElementById('closeMenu');
-  const mobileMenu = document.getElementById('mobileMenu');
-  if (burgerBtn && mobileMenu) {
-    burgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-    closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') mobileMenu.classList.remove('open');
-    });
-  }
-
   /* ---------- Lien de nav actif au scroll ---------- */
   const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
   const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -169,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
       if (e.key === 'ArrowLeft') showPrev();
       if (e.key === 'ArrowRight') showNext();
     });
@@ -326,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalBox = document.getElementById('modalBox');
     const modalClose = document.getElementById('modalClose');
 
-    function openModal(id) {
+    function openModal(id, fromHistory) {
       const p = PROJECTS.find(x => x.id === id);
       if (!p) return;
 
@@ -391,14 +378,37 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
       `;
+      overlay.dataset.projet = id;
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
       closeModal._lastFocus = document.activeElement;
+      modalClose.focus({ preventScroll: true });
+      // Une entrée d'historique par fiche : le bouton Retour du téléphone ferme la fiche
+      if (!fromHistory) history.pushState({ projet: id }, '', '#projet-' + id);
     }
-    function closeModal() {
+    function hideModal() {
       overlay.classList.remove('open');
       document.body.style.overflow = '';
+      const last = closeModal._lastFocus;
+      if (last && last !== document.body && document.contains(last)) last.focus({ preventScroll: true });
     }
+    function closeModal() {
+      if (!overlay.classList.contains('open')) return;
+      hideModal();
+      if (history.state && history.state.projet) history.back();
+    }
+    window.addEventListener('popstate', (e) => {
+      const id = e.state && e.state.projet;
+      // Photo agrandie : Retour ferme d'abord la photo et garde la fiche ouverte
+      if (!id && lightbox.classList.contains('open')) {
+        closeLightbox();
+        const current = overlay.dataset.projet;
+        history.pushState({ projet: current }, '', '#projet-' + current);
+        return;
+      }
+      if (id) openModal(id, true);
+      else if (overlay.classList.contains('open')) hideModal();
+    });
     modalBox.addEventListener('click', (e) => {
       const copyBtn = e.target.closest('[data-copy-url]');
       if (copyBtn) {
@@ -412,7 +422,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Ouvrir automatiquement un projet si l'URL contient #projet-<id>
     if (location.hash.startsWith('#projet-')) {
       const targetId = location.hash.replace('#projet-', '');
-      if (PROJECTS.some(x => x.id === targetId)) openModal(targetId);
+      if (PROJECTS.some(x => x.id === targetId)) {
+        if (!(history.state && history.state.projet)) history.replaceState(null, '', location.pathname + location.search);
+        openModal(targetId, !!(history.state && history.state.projet));
+      }
     }
     grid.addEventListener('click', (e) => {
       const card = e.target.closest('.project-card');
@@ -421,7 +434,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     modalBox.addEventListener('click', (e) => {
       if (e.target.closest('.modal-actions a[href="#contact"]')) {
-        closeModal();
+        // Le lien mène à #contact : on libère l'adresse de la fiche sans revenir en arrière
+        history.replaceState(null, '', location.pathname + location.search);
+        hideModal();
         return;
       }
       const clickedImg = e.target.closest('.modal-gallery img');
@@ -444,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modalClose.addEventListener('click', closeModal);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape' && !e.defaultPrevented) closeModal();
       if (e.key === 'Tab' && overlay.classList.contains('open')) {
         const focusable = overlay.querySelectorAll('a, button, input, textarea, [tabindex]:not([tabindex="-1"])');
         if (!focusable.length) return;
@@ -461,8 +476,36 @@ document.addEventListener('DOMContentLoaded', () => {
   if (form) {
     const status = document.getElementById('formStatus');
     const submitBtn = document.getElementById('submitBtn');
+    // Messages d'erreur sous chaque champ, en français et précis
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const rules = {
+      firstname: el => el.value.trim() ? '' : 'Indiquez votre prénom.',
+      lastname: el => el.value.trim() ? '' : 'Indiquez votre nom.',
+      email: el => !el.value.trim() ? 'Indiquez votre adresse e-mail.' : EMAIL_RE.test(el.value.trim()) ? '' : 'Cette adresse semble incomplète. Exemple : nom@gmail.com',
+      message: el => el.value.trim() ? '' : 'Décrivez votre projet en quelques mots.',
+      contactConsent: el => el.checked ? '' : 'Cochez cette case pour que nous puissions vous répondre.'
+    };
+    const checkField = (id) => {
+      const el = document.getElementById(id), out = document.getElementById(id + '-err');
+      const msg = rules[id](el);
+      out.textContent = msg;
+      out.classList.toggle('show', !!msg);
+      el.setAttribute('aria-invalid', String(!!msg));
+      return !msg;
+    };
+    form.noValidate = true;
+    Object.keys(rules).forEach(id => {
+      const el = document.getElementById(id);
+      el.setAttribute('aria-describedby', id + '-err');
+      // Une fois l'erreur affichée, elle disparaît dès que le champ est corrigé
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { if (el.getAttribute('aria-invalid') === 'true') checkField(id); });
+    });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const wrong = Object.keys(rules).filter(id => !checkField(id));
+      if (wrong.length) { document.getElementById(wrong[0]).focus(); return; }
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 20000);
       submitBtn.disabled = true;
       const originalLabel = submitBtn.textContent;
       submitBtn.textContent = 'Envoi en cours…';
@@ -472,7 +515,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          signal: ctl.signal
         });
         const data = await res.json();
         if (data.success) {
@@ -489,9 +533,12 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error(data.message || 'Erreur');
         }
       } catch (err) {
-        status.textContent = "Une erreur est survenue. Réessayez, ou écrivez-moi directement à contact.codeaz@gmail.com.";
+        status.textContent = ctl.signal.aborted
+          ? "Nous n'avons pas reçu de confirmation : la connexion est peut-être trop lente. Votre message est toujours là. Réessayez, ou écrivez-nous à contact.codeaz@gmail.com."
+          : "Une erreur est survenue. Votre message est toujours là. Réessayez, ou écrivez-nous à contact.codeaz@gmail.com.";
         status.className = 'err show';
       } finally {
+        clearTimeout(timer);
         submitBtn.disabled = false;
         if (!submitBtn.classList.contains('success')) submitBtn.textContent = originalLabel;
       }

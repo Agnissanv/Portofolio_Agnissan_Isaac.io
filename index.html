@@ -80,6 +80,7 @@
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <script defer src="/js/consent.js"></script>
+<script defer src="/js/nav.js"></script>
 <script defer src="/js/push.js"></script>
 <script defer src="/js/assistant.js"></script>
 <script defer src="/js/mesh-flow.js"></script>
@@ -115,7 +116,6 @@
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <button class="close-btn" id="closeMenu" aria-label="Fermer le menu">&times;</button>
   <a href="#about">À propos</a>
   <a href="#services">Services</a>
   <a href="#portfolio">Portfolio</a>
@@ -1046,12 +1046,13 @@
             <input type="hidden" name="subject" value="Nouveau projet — Code A-Z">
             <input type="hidden" name="redirect" value="false">
             <div class="field-row">
-              <div class="field"><label for="firstname">Prénom</label><input type="text" name="firstname" id="firstname" autocomplete="given-name" required></div>
-              <div class="field"><label for="lastname">Nom</label><input type="text" name="lastname" id="lastname" autocomplete="family-name" required></div>
+              <div class="field"><label for="firstname">Prénom</label><input type="text" name="firstname" id="firstname" autocomplete="given-name" required><p class="field-error" id="firstname-err"></p></div>
+              <div class="field"><label for="lastname">Nom</label><input type="text" name="lastname" id="lastname" autocomplete="family-name" required><p class="field-error" id="lastname-err"></p></div>
             </div>
-            <div class="field"><label for="email">Email</label><input type="email" name="email" id="email" autocomplete="email" required></div>
-            <div class="field"><label for="message">Votre projet</label><textarea name="message" id="message" placeholder="Ce que vous voulez faire, votre budget approximatif, vos délais..." required></textarea></div>
+            <div class="field"><label for="email">Email</label><input type="email" name="email" id="email" autocomplete="email" required><p class="field-error" id="email-err"></p></div>
+            <div class="field"><label for="message">Votre projet</label><textarea name="message" id="message" placeholder="Ce que vous voulez faire, votre budget approximatif, vos délais..." required></textarea><p class="field-error" id="message-err"></p></div>
             <div class="field-consent"><input type="checkbox" id="contactConsent" name="consent" value="Oui — consentement donné" required><label for="contactConsent">J'accepte que mes données (prénom, nom, e-mail, message) soient utilisées pour répondre à ma demande, comme expliqué dans la <a href="politique-confidentialite.html">politique de confidentialité</a>.</label></div>
+            <p class="field-error" id="contactConsent-err"></p>
             <button type="submit" id="submitBtn" class="btn btn-primary">Envoyer le message</button>
             <p id="formStatus" role="status" aria-live="polite"></p>
           </form>
