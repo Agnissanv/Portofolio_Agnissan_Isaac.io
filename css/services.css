@@ -115,3 +115,30 @@
 }
 @media (prefers-reduced-motion:reduce){ .sv-links svg, .sv-faq summary::after{ transition:none; } }
 .nb{ white-space:nowrap; }
+
+/* ---------- Pages des réalisations (projet/*.html) ---------- */
+.pj-hero{ position:relative; padding-bottom:70px; }
+.pj-hero .sv-win{ margin-right:44px; }
+.pj-phone{ width:100%; height:auto; border-radius:22px; border:6px solid #181816; background:#181816; box-shadow:var(--shadow-md); }
+[data-theme="dark"] .pj-phone{ border-color:#3a3a36; }
+.pj-hero .pj-phone{ position:absolute; right:0; bottom:0; width:32%; }
+.pj-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:72px; align-items:center; margin-top:56px; }
+.pj-row + .pj-row{ margin-top:96px; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+.pj-row + .pj-row .pj-text{ order:2; }
+.pj-text h3{ font-size:1.5rem; font-weight:700; line-height:1.25; letter-spacing:-0.02em; margin-bottom:16px; text-wrap:balance; }
+.pj-text p{ font-size:1.02rem; line-height:1.75; }
+.pj-phones{ display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:480px; margin:0 auto; }
+.pj-phones img:last-child{ margin-top:44px; }
+.pj-shot{ width:100%; height:auto; border-radius:14px; border:1px solid var(--line-strong); }
+.pj-row figure{ margin:0; }
+.pj-row figcaption{ margin-top:18px; font-size:12.5px; color:var(--muted); text-align:center; }
+.pj-status{ background:var(--surface); }
+.pj-you small{ display:block; margin-top:6px; font-size:14.5px; font-weight:400; line-height:1.5; color:var(--muted); }
+.pj-gap{ height:88px; }
+@media (max-width:900px){
+  .pj-row, .pj-row + .pj-row{ grid-template-columns:1fr; gap:32px; }
+  .pj-row + .pj-row{ margin-top:64px; }
+  .pj-row + .pj-row .pj-text{ order:0; }
+  .pj-gap{ height:56px; }
+}
+.pj-hero .sv-win img{ aspect-ratio:16/10; }

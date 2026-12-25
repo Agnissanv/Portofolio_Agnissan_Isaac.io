@@ -40,6 +40,7 @@ ${PROJECTS.map(p => `<article>
 ${p.sectors && p.sectors.length ? `<p>Secteur : ${p.sectors.map(esc).join(', ')}.</p>` : ''}
 ${p.tech && p.tech.length ? `<p>Technologies : ${p.tech.map(esc).join(', ')}.</p>` : ''}
 ${p.link ? `<p><a href="${esc(p.link)}">${esc(p.linkLabel || 'Voir le projet')}</a></p>` : ''}
+${p.page ? `<p><a href="/projet/${esc(p.id)}.html">Lire l'histoire du projet</a></p>` : ''}
 </article>`).join('\n')}
 </noscript>`);
 

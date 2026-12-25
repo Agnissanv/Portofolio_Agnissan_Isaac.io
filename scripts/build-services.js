@@ -194,7 +194,7 @@ ${s.projects ? `
 <section class="sv-section container">
   <div class="sv-head"><h2>${s.projectsTitle}</h2><a href="/index.html#portfolio">Voir tout le portfolio</a></div>
   <div class="sv-cards">${s.projects.map(project).map((p) => `
-    <a class="project-card" href="/index.html#projet-${p.id}"><div class="thumb"><img src="/${p.thumb}" alt="" loading="lazy"></div><div class="body"><div class="cat">${p.categoryLabel}</div><h3>${p.title}</h3><p class="pitch">${p.pitch}</p></div></a>`).join('')}
+    <a class="project-card" href="${p.page ? `/projet/${p.id}.html` : `/index.html#projet-${p.id}`}"><div class="thumb"><img src="/${p.thumb}" alt="" loading="lazy"></div><div class="body"><div class="cat">${p.categoryLabel}</div><h3>${p.title}</h3><p class="pitch">${p.pitch}</p></div></a>`).join('')}
   </div>
 </section>` : ''}
 <section class="sv-section container" id="prix">

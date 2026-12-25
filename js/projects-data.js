@@ -68,6 +68,7 @@ const PROJECTS = [
   },
   {
     id: "keva",
+    page: true, // page complète : content/realisations.js
     title: "ShopKeva",
     category: "web",
     categoryLabel: "Plateforme SaaS · e-commerce",

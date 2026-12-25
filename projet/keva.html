@@ -1,21 +1,193 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<!-- Page générée par scripts/build-projects.js : modifier content/realisations.js, pas ce fichier -->
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=../index.html#projet-keva">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShopKeva — Portfolio Code A-Z</title>
-<meta name="description" content="La plateforme qui permet aux commerçants d'Afrique de créer leur boutique en ligne depuis leur téléphone, avec Mobile Money, paiement à la livraison et zéro commission.">
-<meta name="robots" content="noindex, follow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ShopKeva — Code A-Z">
-<meta property="og:description" content="La plateforme qui permet aux commerçants d'Afrique de créer leur boutique en ligne depuis leur téléphone, avec Mobile Money, paiement à la livraison et zéro commission.">
+<title>ShopKeva : créer une plateforme e-commerce pour l'Afrique — Code A-Z</title>
+<meta name="description" content="Comment ShopKeva permet aux commerçants d'Afrique de vendre en ligne depuis leur téléphone : le problème de départ, les choix faits et le résultat en ligne.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ShopKeva : créer une plateforme e-commerce pour l'Afrique — Code A-Z">
+<meta property="og:description" content="Comment ShopKeva permet aux commerçants d'Afrique de vendre en ligne depuis leur téléphone : le problème de départ, les choix faits et le résultat en ligne.">
 <meta property="og:image" content="https://agnissanisaac.com/images/projets/dev_web/keva/accueil-og.jpg">
 <meta property="og:url" content="https://agnissanisaac.com/projet/keva.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://agnissanisaac.com/projet/keva.html">
-<script>location.replace("../index.html#projet-keva");</script>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"ShopKeva","description":"Comment ShopKeva permet aux commerçants d'Afrique de vendre en ligne depuis leur téléphone : le problème de départ, les choix faits et le résultat en ligne.","url":"https://agnissanisaac.com/projet/keva.html","inLanguage":"fr","image":"https://agnissanisaac.com/images/projets/dev_web/keva/accueil-og.jpg","dateCreated":"2026","creator":{"@id":"https://agnissanisaac.com/#org"},"about":"Plateforme SaaS · e-commerce","sameAs":"https://shopkeva.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://agnissanisaac.com/"},{"@type":"ListItem","position":2,"name":"Réalisations","item":"https://agnissanisaac.com/#portfolio"},{"@type":"ListItem","position":3,"name":"ShopKeva","item":"https://agnissanisaac.com/projet/keva.html"}]}]}</script>
+<link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/services.css">
+<script defer src="/js/consent.js"></script>
+<script defer src="/js/nav.js"></script>
+<script defer src="/js/push.js"></script>
+<script defer src="/js/assistant.js"></script>
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <p>Redirection vers <a href="../index.html#projet-keva">ShopKeva</a>…</p>
+<a href="#main" class="skip-link">Aller au contenu</a>
+
+<nav class="site-nav" aria-label="Navigation principale">
+  <a href="/" class="logo">
+    <img class="logo-light" src="/images/Code_A-Z_Logo-no-bg.webp" alt="Code A-Z — accueil">
+    <img class="logo-dark" src="/images/Code_A-Z_Logo-no-bg2.webp" alt="Code A-Z — accueil">
+  </a>
+  <div class="nav-links">
+    <a href="/index.html#services">Services</a>
+    <a href="/index.html#portfolio" class="active">Réalisations</a>
+    <a href="/tarifs.html">Tarifs</a>
+    <a href="/a-propos.html">À propos</a>
+    <a href="/blog.html">Blog</a>
+  </div>
+  <div class="nav-cta">
+    <a href="/contact.html" class="btn btn-primary btn-sm nav-devis">Demander un devis</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Changer de thème">
+      <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+    </button>
+    <button class="nav-burger" id="burgerBtn" type="button" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+<header class="sv-hero container">
+  <div class="sv-hero-text">
+    <a href="/index.html#portfolio" class="back-link">&larr; Toutes les réalisations</a>
+    <div class="eyebrow"><span class="dot"></span>ShopKeva · Plateforme SaaS · e-commerce</div>
+    <h1>Vendre, même quand on ne peut pas <em>répondre</em></h1>
+    <p class="sv-lede">Un commerçant qui vend sur WhatsApp doit donner lui-même chaque prix, chaque taille, chaque frais de livraison. S'il dort ou s'il est occupé, la vente attend. Avec ShopKeva, le client voit tout et commande seul.</p>
+    <div class="sv-actions">
+      <a href="https://wa.me/2250546797258?text=Bonjour%2C%20j'ai%20vu%20votre%20projet%20ShopKeva.%20J'ai%20moi%20aussi%20une%20id%C3%A9e%20ou%20un%20probl%C3%A8me%20%C3%A0%20r%C3%A9gler%20%3A%20" target="_blank" rel="noopener" class="btn btn-primary">Parler de mon projet</a>
+      <a href="https://shopkeva.com/" target="_blank" rel="noopener" class="btn-arrow">Voir ShopKeva en ligne <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="sv-visual pj-hero">
+    <div class="sv-win"><div class="sv-bar"><i></i><i></i><i></i></div><img src="/images/projets/dev_web/keva/shopkeva-1.webp" alt="Page d'accueil de ShopKeva sur ordinateur" fetchpriority="high"></div>
+    <img class="pj-phone" src="/images/projets/dev_web/keva/boutique-douceur.webp" alt="Boutique exemple créée avec ShopKeva, vue sur téléphone" width="440" height="756">
+  </div>
+</header>
+
+<div class="container">
+  <ul class="sv-facts"><li><strong>Depuis un téléphone</strong><span>le commerçant crée et gère sa boutique sans programmer</span></li><li><strong>0 % de commission</strong><span>l'argent des ventes va directement au vendeur</span></li><li><strong>22 pays annoncés</strong><span>site en français, anglais et portugais</span></li></ul>
+</div>
+
+<section class="sv-section container sv-split">
+  <h2>Le problème de départ</h2>
+  <ul class="sv-problems"><li><strong>« C'est combien ? Il reste la taille M ? Vous livrez à Yopougon ? »</strong><span>Le vendeur répond aux mêmes questions du matin au soir. Le client qui attend trop longtemps achète ailleurs.</span></li><li><strong>Pendant un live, les commentaires défilent.</strong><span>Les commandes sont notées à la main, et une partie se perd.</span></li><li><strong>Les plateformes connues sont pensées pour la carte bancaire et l'adresse postale.</strong><span>Ici, on paie par Mobile Money ou à la livraison, et on se repère par commune et par quartier.</span></li></ul>
+</section>
+
+<section class="sv-section sv-band">
+  <div class="container">
+    <h2>Ce que nous avons construit</h2>
+    <div class="pj-row">
+      <div class="pj-text"><h3>Une boutique qui ressemble au commerçant</h3><p>Six modèles prêts à adapter : streetwear, couture, beauté, sport, cuisine, électronique. Le commerçant met son nom, son logo et ses produits, puis partage son lien. Chaque boutique a sa propre adresse, sans se mélanger aux autres.</p></div>
+      <figure><div class="pj-phones"><img class="pj-phone" src="/images/projets/dev_web/keva/boutique-nuit.webp" alt="Boutique exemple Noir Kola, streetwear" width="440" height="756" loading="lazy"><img class="pj-phone" src="/images/projets/dev_web/keva/boutique-marche.webp" alt="Boutique exemple Saveurs de Mama, cuisine maison" width="440" height="756" loading="lazy"></div><figcaption>Boutiques exemples : les marques et les produits sont fictifs.</figcaption></figure>
+    </div>
+    <div class="pj-row">
+      <div class="pj-text"><h3>Un live qui prend les commandes</h3><p>Le vendeur annonce un code. Les clients le tapent sur sa page et commandent en quelques secondes. Le stock baisse en direct, et chaque commande arrive avec un bouton WhatsApp pour la confirmer. Le Mode Live est disponible à partir de l'offre Business.</p></div>
+      <figure><img class="pj-shot" src="/images/projets/dev_web/keva/shopkeva-2.webp" alt="Présentation du Mode Live de ShopKeva" width="1440" height="900" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sv-section container">
+  <h2>Chaque obstacle à la vente a sa réponse</h2>
+  <div class="sv-gains"><div><h3>Commander sans compte</h3><p>Le client laisse son nom, son numéro et son adresse. Rien à installer, aucun mot de passe.</p></div><div><h3>Payer comme d'habitude</h3><p>À la livraison ou par Mobile Money, directement au vendeur.</p></div><div><h3>Livrer sans discuter</h3><p>Les frais sont fixés à l'avance par ville, par commune ou par quartier.</p></div><div><h3>Ne plus vendre ce qui manque</h3><p>Le stock est suivi, avec les tailles et les couleurs.</p></div><div><h3>Écrire sans effort</h3><p>À partir d'une photo, un assistant IA rédige la fiche du produit.</p></div><div><h3>Savoir ce qui marche</h3><p>Des statistiques montrent les ventes, à partir de l'offre Business.</p></div></div>
+  <div class="sv-note pj-status"><h3>Où en est le projet</h3><p>ShopKeva est en ligne et ouvert aux commerçants, avec 14 jours d'essai gratuit sans carte bancaire et trois abonnements, à partir de 5 000 FCFA pour 30 jours. La plateforme est jeune : un programme bêta est ouvert aux premiers vendeurs.</p></div>
+</section>
+
+<section class="sv-section sv-band">
+  <div class="container">
+    <div class="sv-title"><h2>Et dans votre activité ?</h2><p>Vous n'avez peut-être pas besoin d'une plateforme entière. Mais si l'une de ces situations est la vôtre, nous savons déjà par où commencer.</p></div>
+    <ul class="sv-links pj-you"><li><a href="/services/creation-site-web.html"><span><strong>Vos clients vous demandent sans cesse vos prix</strong><small>Un site les affiche à votre place</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/services/application-sur-mesure.html"><span><strong>Vos commandes se perdent entre WhatsApp et le cahier</strong><small>Un outil les garde toutes au même endroit</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/tarifs.html#app"><span><strong>Vous avez une idée de plateforme</strong><small>Une première version permet de la tester avant d'investir plus</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+  </div>
+</section>
+<div class="pj-gap"></div>
+<section class="container cta-band">
+  <div>
+    <h2>Votre idée mérite d'exister</h2>
+    <p>Racontez-la-nous en quelques lignes, même si elle n'est pas encore claire. Le premier échange et le devis sont gratuits.</p>
+  </div>
+  <div class="cta-band-actions">
+    <a href="https://wa.me/2250546797258?text=Bonjour%2C%20j'ai%20vu%20votre%20projet%20ShopKeva.%20J'ai%20moi%20aussi%20une%20id%C3%A9e%20ou%20un%20probl%C3%A8me%20%C3%A0%20r%C3%A9gler%20%3A%20" target="_blank" rel="noopener" class="btn btn-primary">Écrire sur WhatsApp</a>
+    <a href="/contact.html" class="btn btn-outline">Utiliser le formulaire</a>
+  </div>
+</section>
+
+<section class="sv-section container sv-tight">
+  <h2>Pour aller plus loin</h2>
+  <ul class="sv-links"><li><a href="/blog/shopkeva-futur-shopify-africain-boutique-en-ligne.html"><strong>ShopKeva : et si le futur Shopify était africain ?</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/index.html#portfolio"><strong>Voir les autres réalisations</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:18px;">
+          <img class="logo-light" src="/images/Code_A-Z_Logo-no-bg.webp" alt="Code A-Z" loading="lazy">
+          <img class="logo-dark" src="/images/Code_A-Z_Logo-no-bg2.webp" alt="Code A-Z" loading="lazy">
+        </div>
+        <p>Code A-Z — agence de développement web et de design d'interface, fondée par Agnissan Isaac, basée à Abidjan, Côte d'Ivoire.</p>
+        <a class="footer-jeux" href="/jeux/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 3.9 4.9l-1 4.3a2.4 2.4 0 0 1-4.2.9L15 16H9l-1.7 2.1a2.4 2.4 0 0 1-4.2-.9l-1-4.3A4 4 0 0 1 6 8z"/><path d="M7.5 11v3M6 12.5h3M16 12h.01M18 14h.01"/></svg>
+          Tester les jeux de Code A-Z
+        </a>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/services/creation-site-web.html">Création de site web</a></li>
+          <li><a href="/services/application-sur-mesure.html">Application et outil sur mesure</a></li>
+          <li><a href="/services/logo-identite-visuelle.html">Logo et image de marque</a></li>
+          <li><a href="/services/referencement-google.html">Être trouvé sur Google</a></li>
+          <li><a href="/services/publication-google-play-app-store.html">Publication sur Google Play et l'App Store</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>L'agence</h2>
+        <ul>
+          <li><a href="/index.html#portfolio">Réalisations</a></li>
+          <li><a href="/tarifs.html">Tarifs</a></li>
+          <li><a href="/a-propos.html">À propos</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/ressources.html">Ressources gratuites</a></li>
+          <li><a href="/emploi/index.html">Emplois</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="/contact.html">Demander un devis</a></li>
+          <li><a href="https://wa.me/2250546797258?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20avec%20Code%20A-Z." target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.linkedin.com/in/isaac-valen-agnissan" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.facebook.com/share/1JJu2ycb69/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/cod_eaz" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Code A-Z. Tous droits réservés.</span>
+      <div class="footer-legal">
+        <a href="/politique-confidentialite.html">Politique de confidentialité</a>
+        <a href="/conditions-utilisation.html">Conditions d'utilisation</a>
+        <a href="/politique-cookies.html">Cookies</a>
+        <button type="button" data-cookie-settings>Gérer les cookies</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (dark) document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', dark ? 'light' : 'dark');
+  });
+</script>
 </body>
 </html>

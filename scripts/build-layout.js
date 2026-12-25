@@ -14,7 +14,7 @@ const SERVICES = require('../content/services.js');
 // [texte, adresse, dossier ou page où le lien est « actif »]
 const MENU = [
   ['Services', '/index.html#services', '/services/'],
-  ['Réalisations', '/index.html#portfolio', null],
+  ['Réalisations', '/index.html#portfolio', '/projet/'],
   ['Tarifs', '/tarifs.html', '/tarifs.html'],
   ['À propos', '/a-propos.html', '/a-propos.html'],
   ['Blog', '/blog.html', '/blog']
@@ -81,7 +81,7 @@ const footer = `<footer>
 </footer>`;
 
 let n = 0;
-['', 'blog', 'emploi', 'ressources', 'services', 'jeux', 'pistol-battle', 'budget-flow'].forEach((dir) => {
+['', 'blog', 'emploi', 'ressources', 'services', 'projet', 'jeux', 'pistol-battle', 'budget-flow'].forEach((dir) => {
   fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).forEach((f) => {
     const file = path.join(ROOT, dir, f);
     const src = fs.readFileSync(file, 'utf-8');

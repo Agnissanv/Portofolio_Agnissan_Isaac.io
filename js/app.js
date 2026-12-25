@@ -376,6 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${techHtml}
           <div class="modal-actions">
             <a href="${wantUrl}" target="_blank" rel="noopener" class="btn btn-primary">Je veux ça pour mon activité</a>
+            ${p.page ? `<a href="/projet/${p.id}.html" class="btn btn-outline">Lire l'histoire du projet</a>` : ''}
             ${actionHtml}
             ${shareRowHtml}
           </div>
