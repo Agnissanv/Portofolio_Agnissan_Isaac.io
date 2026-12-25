@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const techHtml = p.isCollection ? '' : `<div class="modal-tech">${p.tech.map(t => `<span class="chip">${t}</span>`).join('')}</div>`;
       let actionHtml;
       if (p.isCollection) {
-        actionHtml = `<a href="/contact.html" class="btn btn-primary">Discuter d'un projet similaire →</a>`;
+        actionHtml = '';
       } else if (p.isDownload) {
         const badgesHtml = p.trustBadges ? `
           <div class="trust-badges">
@@ -352,13 +352,14 @@ document.addEventListener('DOMContentLoaded', () => {
         actionHtml = `
           ${badgesHtml}
           <div class="modal-actions-row">
-            <a href="${p.link}" download class="btn btn-primary">${p.linkLabel} →</a>
+            <a href="${p.link}" download class="btn btn-outline">${p.linkLabel} →</a>
             ${p.downloadNote ? `<span class="download-note">${p.downloadNote}</span>` : ''}
           </div>
         `;
       } else {
-        actionHtml = `<a href="${p.link}" target="_blank" rel="noopener" class="btn btn-primary">${p.linkLabel} →</a>`;
+        actionHtml = `<a href="${p.link}" target="_blank" rel="noopener" class="btn btn-outline">${p.linkLabel} →</a>`;
       }
+      const wantUrl = 'https://wa.me/2250546797258?text=' + encodeURIComponent(`Bonjour, j'ai vu votre projet « ${p.title} » et je veux un résultat comme celui-là pour mon activité : `);
       let galleryClass = 'modal-gallery';
       if (p.isCollection) galleryClass = 'modal-gallery grid-layout';
       else if (p.category === 'app') galleryClass = 'modal-gallery app-layout';
@@ -374,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p class="desc">${p.description}</p>
           ${techHtml}
           <div class="modal-actions">
+            <a href="${wantUrl}" target="_blank" rel="noopener" class="btn btn-primary">Je veux ça pour mon activité</a>
             ${actionHtml}
             ${shareRowHtml}
           </div>
@@ -477,7 +479,7 @@ document.addEventListener('DOMContentLoaded', () => {
       firstname: el => el.value.trim() ? '' : 'Indiquez votre prénom.',
       lastname: el => el.value.trim() ? '' : 'Indiquez votre nom.',
       email: el => !el.value.trim() ? 'Indiquez votre adresse e-mail.' : EMAIL_RE.test(el.value.trim()) ? '' : 'Cette adresse semble incomplète. Exemple : nom@gmail.com',
-      message: el => el.value.trim() ? '' : 'Décrivez votre projet en quelques mots.',
+      message: el => el.value.trim() ? '' : 'Expliquez-nous votre situation en quelques mots.',
       contactConsent: el => el.checked ? '' : 'Cochez cette case pour que nous puissions vous répondre.'
     };
     const checkField = (id) => {
@@ -575,6 +577,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tab) { tab.click(); document.getElementById('tarifs').scrollIntoView(); }
   };
   if (pricingBtns.length) { openPricing(); window.addEventListener('hashchange', openPricing); }
+
+  /* ---------- Tarifs : la situation du visiteur mène à la formule qui y répond ---------- */
+  const situationResult = document.getElementById('situationResult');
+  const situations = document.querySelectorAll('[data-formule]');
+  if (situationResult) situations.forEach(link => link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const [key, rank] = link.dataset.formule.split('-');
+    const tab = document.querySelector(`[data-pricing="${key}"]`);
+    const panel = document.querySelector(`.pricing-panel[data-panel="${key}"]`);
+    const card = rank ? panel.querySelectorAll('.price-card')[rank - 1] : null;
+    tab.click();
+    situations.forEach(l => l.classList.toggle('active', l === link));
+    situations.forEach(l => l.setAttribute('aria-pressed', String(l === link)));
+    document.querySelectorAll('.price-card.match').forEach(c => c.classList.remove('match'));
+    situationResult.textContent = card
+      ? `Il vous faut sans doute la formule ${card.querySelector('.plan').textContent.trim()} : ${tab.textContent.trim().toLowerCase()}, ${card.querySelector('.amount').textContent.trim().replace(/\s+/g, ' ').toLowerCase().replace('fcfa', 'FCFA')}.`
+      : 'Choisissez selon votre téléphone cible : Android, iPhone ou les deux.';
+    if (card) card.classList.add('match');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (matchMedia('(max-width:900px)').matches && card ? card : situationResult).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }));
+  situations.forEach(l => { l.setAttribute('role', 'button'); l.setAttribute('aria-pressed', 'false'); });
 
   /* ---------- Bouton retour en haut ---------- */
   const backToTop = document.createElement('button');
@@ -689,7 +713,8 @@ document.querySelectorAll('.faq-entry').forEach(entry => {
   if (quickWhatsappBtn && quickMessage) {
     quickWhatsappBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      const text = quickMessage.value.trim() || "Bonjour, je souhaite discuter d'un projet avec Code A-Z.";
+      const picked = document.querySelector('[name="situation"]:checked');
+      const text = [picked && picked.value !== 'Autre chose' ? `Ma situation : ${picked.value}.` : '', quickMessage.value.trim()].filter(Boolean).join('\n') || "Bonjour, je souhaite discuter d'un projet avec Code A-Z.";
       window.open(`https://wa.me/2250546797258?text=${encodeURIComponent(text)}`, '_blank');
     });
   }

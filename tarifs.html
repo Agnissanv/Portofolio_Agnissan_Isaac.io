@@ -56,10 +56,24 @@
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow"><span class="dot"></span>Tarifs</div>
-      <h1>Une formule pour chaque étape.</h1>
-      <p>Des prix clairs en FCFA et, pour chaque formule, ce que vous obtenez concrètement. Chaque projet est discuté et ajusté à votre besoin réel.</p>
+      <h1>La formule qui règle votre problème.</h1>
+      <p>Partez de ce qui vous coûte des clients aujourd'hui : nous vous montrons la formule qui y répond. Si une formule plus simple suffit, nous vous le dirons.</p>
     </div>
 
+    <div class="situations">
+      <h2>Ce que vous vivez aujourd'hui</h2>
+      <div class="situation-list">
+        <a href="#web" data-formule="web-1">On me demande sans cesse mes prix et mes horaires</a>
+        <a href="#web" data-formule="web-2">Les clients trouvent mes concurrents avant moi</a>
+        <a href="#web" data-formule="web-3">Je veux vendre en ligne, même boutique fermée</a>
+        <a href="#app" data-formule="app-2">Je perds des commandes entre WhatsApp et mon cahier</a>
+        <a href="#design" data-formule="design-2">Mon image ne donne pas confiance</a>
+        <a href="#stores" data-formule="stores">Mon application est prête, mais pas publiée</a>
+      </div>
+      <p class="situation-result" id="situationResult" role="status" aria-live="polite"></p>
+    </div>
+
+    <h2 class="sr-only">Toutes les formules</h2>
     <div class="filters reveal">
       <button class="filter-btn active" data-pricing="web">Site web</button>
       <button class="filter-btn" data-pricing="design">Logo &amp; design</button>
@@ -72,7 +86,7 @@
         <div class="price-card">
           <div class="plan">Starter</div>
           <div class="amount">150 000 <span>FCFA</span></div>
-          <p class="desc">Pour être visible en ligne et inspirer confiance, avec un budget maîtrisé.</p>
+          <p class="desc">Vos clients trouvent vos services, vos prix et votre numéro sans devoir vous appeler.</p>
           <p class="for-who">Idéal pour : un artisan, un restaurant, un salon, un indépendant ou une petite boutique qui veut se faire connaître.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Un site qui présente votre activité en 1 à 3 pages</li>
@@ -90,7 +104,7 @@
           <span class="price-badge">Le plus choisi</span>
           <div class="plan">Business</div>
           <div class="amount">300 000 <span>FCFA</span></div>
-          <p class="desc">Pour attirer de nouveaux clients et savoir ce qui fonctionne.</p>
+          <p class="desc">Pour être trouvé par ceux qui ne vous connaissent pas encore, et savoir ce qui les fait venir.</p>
           <p class="for-who">Idéal pour : une entreprise, un cabinet, une école ou un hôtel qui veut se développer en ligne.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Un site complet jusqu'à 10 pages : services, équipe, tarifs, contact…</li>
@@ -109,7 +123,7 @@
         <div class="price-card">
           <div class="plan">Elite</div>
           <div class="amount">Sur mesure</div>
-          <p class="desc">Pour un projet plus ambitieux : vendre en ligne ou automatiser votre travail.</p>
+          <p class="desc">Pour vendre même quand votre boutique est fermée, ou vous libérer des tâches répétitives.</p>
           <p class="for-who">Idéal pour : une entreprise qui veut une boutique en ligne ou un outil de gestion de son activité.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Un site ou un outil construit exactement pour votre activité</li>
@@ -131,7 +145,7 @@
         <div class="price-card">
           <div class="plan">Visuel simple</div>
           <div class="amount">10 000+ <span>FCFA</span></div>
-          <p class="desc">Un visuel soigné pour vous faire remarquer : logo, flyer, affiche, couverture ou image pour les réseaux sociaux.</p>
+          <p class="desc">Un logo, un flyer, une affiche ou une image pour les réseaux sociaux, pour qu'on s'arrête sur vous.</p>
           <p class="for-who">Idéal pour : une promotion, un lancement, un événement.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Un visuel conçu pour votre activité</li>
@@ -144,7 +158,7 @@
           <span class="price-badge">Le plus choisi</span>
           <div class="plan">Identité de base</div>
           <div class="amount">25 000+ <span>FCFA</span></div>
-          <p class="desc">Un logo professionnel et ses variantes de couleurs, pour que vos clients vous reconnaissent partout.</p>
+          <p class="desc">Pour qu'on vous reconnaisse partout, et qu'on vous prenne au sérieux dès le premier regard.</p>
           <p class="for-who">Idéal pour : une nouvelle entreprise ou une marque qui veut se faire reconnaître.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Votre logo, avec ses versions de couleurs (fond clair, fond sombre…)</li>
@@ -156,7 +170,7 @@
         <div class="price-card">
           <div class="plan">Identité de marque complète</div>
           <div class="amount">Sur devis</div>
-          <p class="desc">Une image de marque complète et cohérente, partout où vos clients vous voient.</p>
+          <p class="desc">Pour inspirer la même confiance sur votre enseigne, vos cartes et vos réseaux sociaux.</p>
           <p class="for-who">Idéal pour : une marque qui veut une image forte et professionnelle.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Votre logo et ses règles d'utilisation (couleurs, polices, bons usages)</li>
@@ -174,7 +188,7 @@
         <div class="price-card">
           <div class="plan">Starter</div>
           <div class="amount">300 000 <span>– 500 000 FCFA</span></div>
-          <p class="desc">Une première version de votre application pour tester votre idée auprès de vrais utilisateurs, sans gros budget.</p>
+          <p class="desc">Pour vérifier que votre idée plaît à de vrais utilisateurs avant d'y mettre tout votre budget.</p>
           <p class="for-who">Idéal pour : une idée à tester avant d'investir davantage.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Une première version avec les fonctions essentielles</li>
@@ -190,7 +204,7 @@
           <span class="price-badge">Le plus choisi</span>
           <div class="plan">Business</div>
           <div class="amount">500 000 <span>– 1 200 000 FCFA</span></div>
-          <p class="desc">Une application complète, avec un espace qui conserve vos données en sécurité.</p>
+          <p class="desc">Pour que vos clients, vos commandes et vos abonnements soient au même endroit, en sécurité.</p>
           <p class="for-who">Idéal pour : une application qui gère des clients, des commandes ou des abonnements.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Un espace qui enregistre vos données en sécurité (clients, commandes, contenus…)</li>
@@ -383,8 +397,8 @@
 
 <section class="container cta-band">
   <div>
-    <h2>Un doute sur la formule ?</h2>
-    <p>Décrivez votre projet en quelques mots. Nous vous disons laquelle convient, même si c'est la plus simple.</p>
+    <h2>Vous ne savez pas ce qu'il vous faut ?</h2>
+    <p>C'est normal, et c'est notre travail. Racontez-nous votre situation : nous vous disons quelle formule convient, même si c'est la plus simple.</p>
   </div>
   <div class="cta-band-actions">
     <a href="/contact.html" class="btn btn-primary">Demander un devis gratuit</a>

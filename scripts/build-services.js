@@ -180,7 +180,7 @@ function page(s) {
 
 <section class="sv-section container sv-split">
   <h2>${s.problemTitle}</h2>
-  <ul class="sv-problems">${s.problems.map((t) => `<li>${t}</li>`).join('')}</ul>
+  <ul class="sv-problems">${s.problems.map(([t, cost]) => `<li><strong>${t}</strong><span>${cost}</span></li>`).join('')}</ul>
 </section>
 
 <section class="sv-section sv-band">

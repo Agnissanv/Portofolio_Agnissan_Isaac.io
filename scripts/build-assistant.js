@@ -68,15 +68,12 @@ panels.forEach((block) => {
 [...index.matchAll(/<div class="process-step">[\s\S]*?<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
   add({ id: 'etape-' + i, type: 'process', title: `Étape ${i + 1} : ${clean(m[1])}`, text: clean(m[2]), url: '/a-propos.html#methode', keywords: 'methode etape processus deroulement comment ca se passe projet demarche' });
 });
-[...index.matchAll(/<div class="service-card">[\s\S]*?<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
-  add({ id: 'service-' + i, type: 'service', title: clean(m[1]), text: clean(m[2]), url: '/#services', keywords: 'service prestation offre que faites-vous' });
-});
 
 add({ id: 'service-stores', type: 'service', title: "Publier votre application sur Google Play et l'App Store", text: "Ouverture, configuration et préparation de vos comptes développeurs Google Play Console et Apple Developer, à votre nom : vous restez propriétaire de votre application. Les frais officiels de Google et d'Apple sont payés par vous. Formules à 35 000, 65 000 et 120 000 FCFA. Aucune garantie d'acceptation : Apple et Google décident seuls.", url: '/#services', keywords: 'google play console apple developer compte developpeur publier application play store app store android ios d-u-n-s' });
 
 // Pages de services : Aya peut envoyer le visiteur sur la bonne page
 require('../content/services.js').forEach((s) => {
-  add({ id: 'service-page-' + s.slug, type: 'service', title: s.nav, text: clean(`${s.lede} ${s.gains.map(([t]) => t).join(', ')}.`), url: `/services/${s.slug}.html`, keywords: 'service page prestation ' + s.slug.replace(/-/g, ' ') });
+  add({ id: 'service-page-' + s.slug, type: 'service', title: s.nav, text: clean(`${s.lede} ${s.gains.map(([t]) => t).join(', ')}.`), url: `/services/${s.slug}.html`, keywords: 'service page prestation offre que faites-vous ' + s.slug.replace(/-/g, ' ') + ' ' + clean(s.problems.map(([t]) => t).join(' ')) });
 });
 
 // ---------------------------------------------------------------- Pages du site (texte écrit à la main, stable)

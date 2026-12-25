@@ -3,6 +3,7 @@
 // Une entrée = une page services/<slug>.html (générée par scripts/build-services.js).
 // Les prix, les étapes et une partie des questions viennent de tarifs.html et a-propos.html :
 // ils ne sont pas recopiés ici. {min} = premier prix de la grille de tarifs.html.
+// problems = [la situation du client, ce qu'elle lui coûte].
 // ============================================================
 module.exports = [
   {
@@ -11,17 +12,17 @@ module.exports = [
     metaTitle: 'Création de site web à Abidjan : prix et délais — Code A-Z',
     metaDescription: "Création de site web à Abidjan pour artisans, restaurants, cabinets, écoles et hôtels. À partir de {min} FCFA, domaine et hébergement inclus la première année.",
     h1: 'Un site web qui donne envie de vous <em>contacter</em>',
-    lede: "Vos clients vous cherchent sur leur téléphone avant d'appeler. Nous créons le site qui leur montre ce que vous faites, à quel prix, et comment vous joindre.",
+    lede: "Vos clients vous cherchent sur leur téléphone avant d'appeler. S'ils ne trouvent rien de clair, ils appellent quelqu'un d'autre. Votre site est là pour qu'ils vous choisissent.",
     facts: [['À partir de {min} FCFA', 'domaine et hébergement inclus la première année'], ['5 à 10 jours ouvrés', 'pour un site simple, après validation du devis'], ['Il vous appartient', 'le site, le nom de domaine et les contenus']],
     visual: { type: 'browser', main: 'in-staff-deco', second: 'residence-ebene' },
-    problemTitle: 'Vous vous reconnaissez ?',
+    problemTitle: "Ce que vous perdez sans site clair",
     problems: [
-      "On vous demande sans cesse les mêmes choses : vos prix, vos horaires, votre adresse.",
-      "Vous n'avez qu'une page Facebook, et vos informations s'y perdent au fil des publications.",
-      "Un client hésite entre vous et un concurrent qui, lui, a un site clair.",
-      "Vous avez déjà un site, mais il s'affiche mal sur téléphone."
+      ["On vous demande sans cesse vos prix, vos horaires, votre adresse.", "Pendant que vous répondez, vous ne travaillez pas. Et celui qui n'ose pas demander ne vient pas."],
+      ["Vous n'avez qu'une page Facebook.", "Vos informations disparaissent sous les nouvelles publications. Un client pressé ne remonte pas trois mois en arrière pour trouver un prix."],
+      ["Un client hésite entre vous et un concurrent.", "L'autre montre ses prix et ses photos sur un site clair. À qualité égale, c'est lui qui rassure."],
+      ["Votre site s'affiche mal sur téléphone.", "Le visiteur ne vous écrit pas pour s'en plaindre. Il ferme la page et passe au suivant."]
     ],
-    gainTitle: 'Ce que votre site fait pour vous',
+    gainTitle: "Avec votre site, voici ce qui change",
     gains: [
       ['Il répond à votre place', "Vos services, vos prix, vos photos et vos horaires sont au même endroit, consultables à toute heure."],
       ['Il amène la conversation', "Un bouton WhatsApp permet à vos clients de vous écrire en un clic, sans chercher votre numéro."],
@@ -39,7 +40,7 @@ module.exports = [
     homeFaq: ['Combien de temps prend un projet ?', 'Le site est-il vraiment à moi ?', "Puis-je modifier le site moi-même après la livraison ?", "Dois-je tout payer d'avance ?", 'Que se passe-t-il si je ne suis pas satisfait ?'],
     faq: [["Que se passe-t-il après la première année ?", "Le nom de domaine et l'hébergement sont inclus la première année. Ensuite, vous gérez leur renouvellement vous-même ou vous nous le confiez : dans ce cas, il est facturé à part."]],
     message: "Bonjour, je souhaite créer un site web pour mon activité : ",
-    ctaTitle: 'Parlons de votre site',
+    ctaTitle: "Vos prochains clients cherchent déjà",
     ctaText: "Dites-nous ce que vous faites et ce que vos clients vous demandent le plus souvent. Vous recevez un devis gratuit sous 24 à 48 h."
   },
   {
@@ -48,17 +49,17 @@ module.exports = [
     metaTitle: "Création d'application et d'outil de gestion à Abidjan — Code A-Z",
     metaDescription: "Application mobile, outil de gestion, réservations, commandes ou suivi des clients : un outil construit pour votre activité, à Abidjan. À partir de {min} FCFA.",
     h1: "L'outil qui remplace vos cahiers et vos <em>tableurs</em>",
-    lede: "Commandes, clients, réservations, abonnements : nous construisons l'application qui suit votre façon de travailler, au lieu de vous obliger à en changer.",
+    lede: "Ce qui est noté dans un cahier peut s'oublier, se perdre ou partir avec un employé. Nous construisons l'outil qui garde tout au même endroit et qui suit votre façon de travailler.",
     facts: [['À partir de {min} FCFA', 'pour une première version utilisable'], ['Une version à tester', 'avec les fonctions essentielles, avant d\'investir plus'], ['Tous les écrans', 'téléphone, tablette et ordinateur']],
     visual: { type: 'browser', main: 'keva', second: 'budget-flow' },
-    problemTitle: 'Vous vous reconnaissez ?',
+    problemTitle: "Ce que le désordre vous coûte",
     problems: [
-      "Vos commandes arrivent par WhatsApp, par téléphone et sur papier, et il en manque toujours une.",
-      "Pour savoir où en est un client, il faut appeler trois personnes.",
-      "Votre tableur est devenu trop lourd, et une seule personne sait s'en servir.",
-      "Vous avez une idée d'application, mais vous voulez la tester avant d'y mettre un gros budget."
+      ["Vos commandes arrivent par WhatsApp, par téléphone et sur papier.", "Une seule commande oubliée, et c'est une vente perdue. Parfois le client aussi."],
+      ["Pour savoir où en est un client, il faut appeler trois personnes.", "Le client attend, votre équipe s'interrompt, et personne n'est sûr de la réponse."],
+      ["Une seule personne sait se servir de votre tableur.", "Le jour où elle est absente ou s'en va, toute l'activité ralentit."],
+      ["Vous avez une idée d'application, mais vous avez peur de mal investir.", "Tant que personne ne peut l'essayer, vous ne savez pas si elle vaut votre argent."]
     ],
-    gainTitle: 'Ce que votre outil peut faire',
+    gainTitle: "Avec votre outil, voici ce qui change",
     gains: [
       ['Suivre les commandes et réservations', "Chaque demande est enregistrée au même endroit, avec son état d'avancement."],
       ['Garder la mémoire de vos clients', "Leurs informations et leur historique restent accessibles, même quand un employé s'en va."],
@@ -96,17 +97,17 @@ module.exports = [
     metaTitle: 'Création de logo et identité visuelle à Abidjan — Code A-Z',
     metaDescription: "Logo, flyer, affiche, emballage et image de marque complète à Abidjan. À partir de {min} FCFA, avec des fichiers prêts pour l'impression et le web.",
     h1: 'Une image que vos clients <em>reconnaissent</em>',
-    lede: "Sur une enseigne, un emballage ou une photo de profil, votre image parle avant vous. Nous la dessinons pour qu'elle soit claire, soignée et la même partout.",
+    lede: "Avant d'essayer votre produit, on regarde votre enseigne, votre emballage, votre photo de profil. Si l'image fait douter, le client s'arrête là. Nous la dessinons pour qu'elle donne confiance.",
     facts: [['À partir de {min} FCFA', 'pour un visuel simple'], ['Web et impression', 'des fichiers prêts à l\'emploi'], ['Plusieurs idées', 'proposées avec l\'offre Identité de base']],
     visual: { type: 'collage', items: ['logos', 'packaging', 'flyers'] },
-    problemTitle: 'Vous vous reconnaissez ?',
+    problemTitle: "On vous juge avant de vous connaître",
     problems: [
-      "Votre logo devient flou dès qu'on l'imprime en grand.",
-      "Vos couleurs changent d'un support à l'autre : enseigne, flyer, page Facebook.",
-      "Vous lancez une marque et vous n'avez encore rien à montrer.",
-      "Vos produits sont bons, mais leur emballage ne le dit pas."
+      ["Votre logo devient flou dès qu'on l'imprime en grand.", "Votre enseigne se voit tous les jours. Floue, elle fait douter du sérieux de toute la maison."],
+      ["Vos couleurs changent de l'enseigne au flyer, puis à la page Facebook.", "Celui qui a gardé votre flyer ne vous reconnaît pas devant votre boutique. Vous avez payé l'impression pour rien."],
+      ["Vous lancez une marque et vous n'avez encore rien à montrer.", "Un nom seul se retient mal. On vous oublie dès la fin de la conversation."],
+      ["Vos produits sont bons, mais leur emballage ne le dit pas.", "En rayon, personne ne peut goûter. On prend celui qui a l'air meilleur."]
     ],
-    gainTitle: 'Ce que nous pouvons créer',
+    gainTitle: "Ce que nous créons pour qu'on vous choisisse",
     gains: [
       ['Votre logo', "Avec ses versions de couleurs, pour les fonds clairs comme pour les fonds sombres."],
       ['Vos flyers et affiches', "Pour une promotion, un lancement ou un événement, de l'A4 au grand format."],
@@ -144,17 +145,17 @@ module.exports = [
     metaTitle: 'Référencement Google à Abidjan : être trouvé par vos clients — Code A-Z',
     metaDescription: "Aidez vos clients à vous trouver sur Google : pages claires, site rapide, contenus utiles et statistiques. Référencement naturel à Abidjan, devis gratuit.",
     h1: 'Être là quand vos clients <em>cherchent</em>',
-    lede: "Quelqu'un tape votre métier et votre ville sur Google. Le référencement aide votre site à faire partie des réponses, sans payer de publicité à chaque clic.",
+    lede: "Quelqu'un tape votre métier et votre ville sur Google. Il a besoin de vous maintenant. S'il ne vous voit pas, il appelle un concurrent, et vous ne le saurez jamais. Le référencement aide votre site à faire partie des réponses.",
     facts: [['Inclus dans chaque site', 'une préparation pour Google dès la formule Starter'], ['Poussé en Business', 'avec un blog et des statistiques de visites'], ['Site existant', 'sur devis, après un regard sur votre site']],
     visual: { type: 'search' },
-    problemTitle: 'Vous vous reconnaissez ?',
+    problemTitle: "Ce que vous perdez en restant invisible",
     problems: [
-      "Votre site existe, mais on ne le trouve qu'en tapant son nom exact.",
-      "Vos concurrents apparaissent sur Google, pas vous.",
-      "Vous payez de la publicité, et les demandes s'arrêtent dès que vous coupez le budget.",
-      "Vous ne savez pas combien de personnes visitent votre site."
+      ["On ne trouve votre site qu'en tapant son nom exact.", "Seuls ceux qui vous connaissent déjà arrivent chez vous. Les nouveaux clients ignorent que vous existez."],
+      ["Vos concurrents apparaissent sur Google, pas vous.", "Celui qui cherche a déjà un besoin. Il contacte ceux qu'il voit."],
+      ["Vous payez de la publicité pour être vu.", "Dès que vous coupez le budget, les demandes s'arrêtent. Il faut repayer pour réapparaître."],
+      ["Vous ne savez pas combien de personnes visitent votre site.", "Vous dépensez sans savoir ce qui vous amène des clients."]
     ],
-    gainTitle: 'Ce que nous travaillons',
+    gainTitle: "Ce que nous faisons pour vous rendre visible",
     gains: [
       ['Les mots de vos clients', "Nous partons de ce que les gens cherchent vraiment, pas du vocabulaire de votre métier."],
       ['Une page par sujet', "Chaque service important a sa place, avec un titre et une description clairs."],
@@ -192,17 +193,17 @@ module.exports = [
     metaTitle: "Ouvrir un compte Google Play Console ou Apple Developer — Code A-Z",
     metaDescription: "Accompagnement pour ouvrir votre compte Google Play Console ou Apple Developer, à votre nom, et préparer la publication de votre application. Dès {min} FCFA.",
     h1: "Votre application sur les stores, <em>à votre nom</em>",
-    lede: "Avant de publier, Google et Apple vérifient votre identité, votre entreprise et votre dossier. Nous vous guidons pas à pas pour éviter les erreurs qui font perdre des semaines.",
+    lede: "Une application que personne ne peut installer ne rapporte rien. Google et Apple vérifient votre identité, votre entreprise et votre dossier : nous vous guidons pour éviter les erreurs qui font perdre des semaines.",
     facts: [['À partir de {min} FCFA', 'hors frais officiels de Google et d\'Apple'], ['Votre compte', 'vous restez propriétaire de l\'application et des revenus'], ['Aucun mot de passe', 'nous ne vous le demandons jamais']],
     visual: { type: 'stores' },
-    problemTitle: 'Vous vous reconnaissez ?',
+    problemTitle: "Ce que chaque semaine d'attente vous coûte",
     problems: [
-      "Votre application est prête, mais vous ne savez pas par où commencer.",
-      "Vous hésitez entre un compte personnel et un compte d'entreprise.",
-      "On vous parle de numéro D-U-N-S, de tests fermés et d'accords fiscaux.",
-      "Un premier dossier a été refusé, et vous ne comprenez pas pourquoi."
+      ["Votre application est prête, mais vous ne savez pas par où commencer.", "Elle a coûté du temps et de l'argent. Tant qu'elle n'est pas publiée, elle n'a aucun utilisateur."],
+      ["Vous hésitez entre un compte personnel et un compte d'entreprise.", "Ce choix change les documents demandés et la suite du parcours. Se tromper peut obliger à recommencer."],
+      ["On vous parle de numéro D-U-N-S, de tests fermés et d'accords fiscaux.", "Une seule pièce manquante peut bloquer tout le dossier."],
+      ["Un premier dossier a été refusé.", "Renvoyer le même dossier risque de mener au même refus. Il faut d'abord comprendre ce qui a bloqué."]
     ],
-    gainTitle: 'Ce que nous faisons avec vous',
+    gainTitle: "Ce que nous faisons avec vous",
     gains: [
       ['Choisir le bon compte', "Personnel ou entreprise : ce choix change les documents demandés et la suite du parcours."],
       ['Préparer votre dossier', "Nous le relisons avant l'envoi : nom qui ne correspond pas, pièce manquante, adresse incomplète."],
