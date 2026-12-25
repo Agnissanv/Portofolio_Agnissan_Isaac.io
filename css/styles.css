@@ -1046,3 +1046,14 @@ footer{ border-top:1px solid var(--line); padding:70px 0 30px; margin-top:60px; 
 footer{ padding-bottom:100px; }
 #contactForm > .field{ margin-top:18px; }
 @media (max-width:640px){ footer{ padding-bottom:150px; } }
+.about-solo .about-list{ display:grid; grid-template-columns:1fr 1fr; gap:30px 56px; }
+.about-solo h1, .about-solo h1 + p{ max-width:760px; }
+#equipe .team-card.founder{ display:grid; grid-template-columns:200px 1fr; gap:36px; align-items:center; }
+#equipe .founder h3{ font-size:1.35rem; font-weight:700; margin-bottom:2px; }
+.founder-photo{ width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:center top; border-radius:var(--radius-sm); }
+.founder-role{ font-size:14.5px; font-weight:600; color:var(--accent); margin-bottom:14px; }
+@media (max-width:640px){
+  .about-solo .about-list{ grid-template-columns:1fr; }
+  #equipe .team-card.founder{ grid-template-columns:1fr; gap:22px; }
+  .founder-photo{ max-width:220px; }
+}
