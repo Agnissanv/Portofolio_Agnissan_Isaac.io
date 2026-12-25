@@ -904,6 +904,10 @@ footer{ border-top:1px solid var(--line); padding:70px 0 30px; margin-top:60px; 
 .cookie-option em{ display:block; font-style:normal; font-size:12.5px; line-height:1.5; color:var(--muted); margin-top:2px; }
 .cookie-actions .btn{ flex:1 1 110px; justify-content:center; }
 
+.service-link{ display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:10px; font-size:14px; font-weight:600; color:var(--accent); text-decoration:none; }
+.service-link:hover{ text-decoration:underline; }
+.sf-actions{ display:flex; flex-direction:column; align-items:flex-start; }
+
 /* ---------- Tarifs : « idéal pour » ---------- */
 .price-card .for-who{ font-size:13px; line-height:1.55; color:var(--text); background:var(--bg); border-left:3px solid var(--accent); padding:8px 12px; border-radius:var(--radius-sm); margin:-2px 0 18px; }
 

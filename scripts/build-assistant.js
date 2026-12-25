@@ -74,6 +74,11 @@ panels.forEach((block) => {
 
 add({ id: 'service-stores', type: 'service', title: "Publier votre application sur Google Play et l'App Store", text: "Ouverture, configuration et préparation de vos comptes développeurs Google Play Console et Apple Developer, à votre nom : vous restez propriétaire de votre application. Les frais officiels de Google et d'Apple sont payés par vous. Formules à 35 000, 65 000 et 120 000 FCFA. Aucune garantie d'acceptation : Apple et Google décident seuls.", url: '/#services', keywords: 'google play console apple developer compte developpeur publier application play store app store android ios d-u-n-s' });
 
+// Pages de services : Aya peut envoyer le visiteur sur la bonne page
+require('../content/services.js').forEach((s) => {
+  add({ id: 'service-page-' + s.slug, type: 'service', title: s.nav, text: clean(`${s.lede} ${s.gains.map(([t]) => t).join(', ')}.`), url: `/services/${s.slug}.html`, keywords: 'service page prestation ' + s.slug.replace(/-/g, ' ') });
+});
+
 // ---------------------------------------------------------------- Pages du site (texte écrit à la main, stable)
 const pages = [
   { id: 'page-apropos', title: "Qui est Code A-Z", url: '/#about', text: "Code A-Z est une agence de développement web et de design d'interface basée à Abidjan, fondée par Agnissan Isaac. Une équipe de développeurs, designers et commerciaux collabore sur chaque projet : sites sur mesure, rapides et sobres, applications et identité visuelle.", keywords: 'qui agence equipe fondateur agnissan isaac derriere presentation a propos abidjan histoire' },

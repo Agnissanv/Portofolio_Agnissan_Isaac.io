@@ -32,6 +32,11 @@ function build() {
   urls.push({ loc: `${SITE_URL}/pistol-battle/politique-confidentialite.html`, lastmod: today, priority: '0.3' });
   urls.push({ loc: `${SITE_URL}/pistol-battle/conditions-utilisation.html`, lastmod: today, priority: '0.3' });
 
+  // Pages de services
+  require('../content/services.js').forEach(s => {
+    urls.push({ loc: `${SITE_URL}/services/${s.slug}.html`, lastmod: today, priority: '0.9' });
+  });
+
   // Articles de blog
   const posts = readJsonSafe(path.join(ROOT, 'blog', 'posts.json'));
   posts.forEach(p => {

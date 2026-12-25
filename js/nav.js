@@ -44,7 +44,7 @@
       var a = document.createElement('a');
       a.href = item[1];
       a.textContent = item[0];
-      if (item[1] === path || (item[0] === 'Blog' && path.indexOf('/blog/') === 0) || (item[0] === 'Emplois' && path.indexOf('/emploi/') === 0)) {
+      if (item[1] === path || (item[0] === 'Services' && path.indexOf('/services/') === 0) || (item[0] === 'Blog' && path.indexOf('/blog/') === 0) || (item[0] === 'Emplois' && path.indexOf('/emploi/') === 0)) {
         a.className = 'active';
         if (item[1] === path) a.setAttribute('aria-current', 'page');
       }
