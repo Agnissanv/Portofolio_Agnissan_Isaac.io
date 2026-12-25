@@ -699,11 +699,11 @@ const PROJECTS = [
     tag: "Boutique en ligne",
     sectors: ["Boutique de mode"],
     pitch: "Un template e-commerce pensé pour transformer les visiteurs en clients.",
-    thumb: "images/projets/dev_web/SENTIMENTALE.COM1.webp",
+    thumb: "images/projets/dev_web/sentimentale/1.webp",
     gallery: [
-      "images/projets/dev_web/SENTIMENTALE.COM2.webp",
-      "images/projets/dev_web/SENTIMENTALE.COM3.webp",
-      "images/projets/dev_web/SENTIMENTALE.COM4.webp"
+      "images/projets/dev_web/sentimentale/2.webp",
+      "images/projets/dev_web/sentimentale/3.webp",
+      "images/projets/dev_web/sentimentale/4.webp"
     ],
     description: "Architecture optimisée pour la conversion : navigation intuitive, mise en avant claire des produits, structure adaptable à différents types d'activité (mode, accessoires, produits digitaux). Design responsive sur mobile, tablette et desktop.",
     tech: ["HTML", "CSS", "JavaScript"],
