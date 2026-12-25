@@ -142,3 +142,9 @@
   .pj-gap{ height:56px; }
 }
 .pj-hero .sv-win img{ aspect-ratio:16/10; }
+.pj-raw{ width:100%; height:auto; border-radius:13% / 6.2%; }
+.pj-hero-phones{ max-width:440px; padding-bottom:0; }
+.pj-quote{ margin:56px 0 0; padding-left:28px; border-left:3px solid var(--accent); max-width:820px; }
+.pj-quote blockquote{ margin:0; font-size:1.25rem; font-weight:500; line-height:1.6; text-wrap:pretty; }
+.pj-quote figcaption{ margin-top:16px; font-size:14.5px; color:var(--muted); }
+.pj-quote strong{ color:var(--text); font-weight:600; margin-right:6px; }

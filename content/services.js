@@ -11,8 +11,8 @@ module.exports = [
     nav: 'Création de site web',
     metaTitle: 'Création de site web à Abidjan : prix et délais — Code A-Z',
     metaDescription: "Création de site web à Abidjan pour artisans, restaurants, cabinets, écoles et hôtels. À partir de {min} FCFA, domaine et hébergement inclus la première année.",
-    h1: 'Un site web qui donne envie de vous <em>contacter</em>',
-    lede: "Vos clients vous cherchent sur leur téléphone avant d'appeler. S'ils ne trouvent rien de clair, ils appellent quelqu'un d'autre. Votre site est là pour qu'ils vous choisissent.",
+    h1: 'Le site web qui fait de vous le choix <em>évident</em>',
+    lede: "Vos clients comparent avant d'appeler. Nous créons des sites qui mettent fin à l'hésitation : on comprend ce que vous faites, on vous fait confiance, on vous écrit. C'est notre spécialité, et nous la maîtrisons.",
     facts: [['À partir de {min} FCFA', 'domaine et hébergement inclus la première année'], ['5 à 10 jours ouvrés', 'pour un site simple, après validation du devis'], ['Il vous appartient', 'le site, le nom de domaine et les contenus']],
     visual: { type: 'browser', main: 'in-staff-deco', second: 'residence-ebene' },
     problemTitle: "Ce que vous perdez sans site clair",
@@ -22,7 +22,7 @@ module.exports = [
       ["Un client hésite entre vous et un concurrent.", "L'autre montre ses prix et ses photos sur un site clair. À qualité égale, c'est lui qui rassure."],
       ["Votre site s'affiche mal sur téléphone.", "Le visiteur ne vous écrit pas pour s'en plaindre. Il ferme la page et passe au suivant."]
     ],
-    gainTitle: "Avec votre site, voici ce qui change",
+    gainTitle: "Avec un site signé Code A-Z, voici ce qui change",
     gains: [
       ['Il répond à votre place', "Vos services, vos prix, vos photos et vos horaires sont au même endroit, consultables à toute heure."],
       ['Il amène la conversation', "Un bouton WhatsApp permet à vos clients de vous écrire en un clic, sans chercher votre numéro."],
@@ -31,7 +31,7 @@ module.exports = [
       ['Il parle comme vous', "Les textes sont écrits avec vous, à partir de votre activité. Pas de contenu copié-collé."],
       ['Vous en gardez la main', "Une séance de prise en main vous apprend à changer vous-même un texte ou une image."]
     ],
-    projectsTitle: 'Des sites conçus par Code A-Z',
+    projectsTitle: 'Jugez-nous sur pièces',
     projects: ['in-staff-deco', 'cabinet-kouadio', 'residence-ebene'],
     pricing: 'web',
     pricingTitle: 'Combien coûte votre site ?',
@@ -40,7 +40,7 @@ module.exports = [
     homeFaq: ['Combien de temps prend un projet ?', 'Le site est-il vraiment à moi ?', "Puis-je modifier le site moi-même après la livraison ?", "Dois-je tout payer d'avance ?", 'Que se passe-t-il si je ne suis pas satisfait ?'],
     faq: [["Que se passe-t-il après la première année ?", "Le nom de domaine et l'hébergement sont inclus la première année. Ensuite, vous gérez leur renouvellement vous-même ou vous nous le confiez : dans ce cas, il est facturé à part."]],
     message: "Bonjour, je souhaite créer un site web pour mon activité : ",
-    ctaTitle: "Vos prochains clients cherchent déjà",
+    ctaTitle: "Votre concurrent a un site. Le vôtre sera meilleur.",
     ctaText: "Dites-nous ce que vous faites et ce que vos clients vous demandent le plus souvent. Vous recevez un devis gratuit sous 24 à 48 h."
   },
   {
@@ -49,7 +49,7 @@ module.exports = [
     metaTitle: "Création d'application et d'outil de gestion à Abidjan — Code A-Z",
     metaDescription: "Application mobile, outil de gestion, réservations, commandes ou suivi des clients : un outil construit pour votre activité, à Abidjan. À partir de {min} FCFA.",
     h1: "L'outil qui remplace vos cahiers et vos <em>tableurs</em>",
-    lede: "Ce qui est noté dans un cahier peut s'oublier, se perdre ou partir avec un employé. Nous construisons l'outil qui garde tout au même endroit et qui suit votre façon de travailler.",
+    lede: "Ce qui est noté dans un cahier peut s'oublier, se perdre ou partir avec un employé. Nous construisons l'outil qui garde tout au même endroit, taillé pour votre façon de travailler. Les projets complexes ne nous font pas peur : c'est là que nous donnons notre meilleur.",
     facts: [['À partir de {min} FCFA', 'pour une première version utilisable'], ['Une version à tester', 'avec les fonctions essentielles, avant d\'investir plus'], ['Tous les écrans', 'téléphone, tablette et ordinateur']],
     visual: { type: 'browser', main: 'keva', second: 'budget-flow' },
     problemTitle: "Ce que le désordre vous coûte",
@@ -68,7 +68,7 @@ module.exports = [
       ['Se relier à vos autres outils', "Paiement en ligne, intelligence artificielle ou service externe, selon votre projet."],
       ['Être compris par votre équipe', "Une formation est prévue, pour que l'outil serve vraiment au quotidien."]
     ],
-    projectsTitle: 'Des outils à découvrir dans notre portfolio',
+    projectsTitle: 'Ce que nous savons construire',
     projects: ['keva', 'budget-flow', 'the-index'],
     pricing: 'app',
     pricingTitle: 'Combien coûte votre application ?',
@@ -88,7 +88,7 @@ module.exports = [
     ],
     related: 'publication-google-play-app-store',
     message: "Bonjour, je souhaite créer une application ou un outil pour gérer : ",
-    ctaTitle: 'Montrez-nous ce qui vous fait perdre du temps',
+    ctaTitle: 'Montrez-nous le problème. Nous construisons la solution.',
     ctaText: "Une photo de votre cahier ou de votre tableur suffit pour commencer. Le premier échange est gratuit."
   },
   {
@@ -96,8 +96,8 @@ module.exports = [
     nav: 'Logo et image de marque',
     metaTitle: 'Création de logo et identité visuelle à Abidjan — Code A-Z',
     metaDescription: "Logo, flyer, affiche, emballage et image de marque complète à Abidjan. À partir de {min} FCFA, avec des fichiers prêts pour l'impression et le web.",
-    h1: 'Une image que vos clients <em>reconnaissent</em>',
-    lede: "Avant d'essayer votre produit, on regarde votre enseigne, votre emballage, votre photo de profil. Si l'image fait douter, le client s'arrête là. Nous la dessinons pour qu'elle donne confiance.",
+    h1: "Une image qu'on n'<em>oublie</em> pas",
+    lede: "Avant d'essayer votre produit, on regarde votre enseigne, votre emballage, votre photo de profil. Si l'image fait douter, le client s'arrête là. Nous dessinons des marques qui ont de l'allure et qui se tiennent, de l'enseigne à l'étiquette.",
     facts: [['À partir de {min} FCFA', 'pour un visuel simple'], ['Web et impression', 'des fichiers prêts à l\'emploi'], ['Plusieurs idées', 'proposées avec l\'offre Identité de base']],
     visual: { type: 'collage', items: ['logos', 'packaging', 'flyers'] },
     problemTitle: "On vous juge avant de vous connaître",
@@ -116,7 +116,7 @@ module.exports = [
       ['Vos objets', "T-shirts, casquettes, tasses ou porte-clés à votre image."],
       ["Vos règles d'utilisation", "Couleurs, polices et bons usages, pour que votre image reste la même partout."]
     ],
-    projectsTitle: 'Quelques créations',
+    projectsTitle: 'Jugez-nous sur pièces',
     projects: ['logos', 'packaging', 'affiches'],
     pricing: 'design',
     pricingTitle: 'Combien coûte votre visuel ?',
@@ -136,7 +136,7 @@ module.exports = [
       ["Pouvez-vous reprendre mon logo actuel ?", "Oui. Envoyez-nous le meilleur fichier que vous avez, même une photo. Nous vous disons s'il vaut mieux le nettoyer ou le redessiner."]
     ],
     message: "Bonjour, je souhaite un logo ou un visuel pour mon activité : ",
-    ctaTitle: 'Montrez-nous votre marque',
+    ctaTitle: 'Donnez à votre marque l\'image qu\'elle mérite',
     ctaText: "Envoyez votre logo actuel, une photo de votre produit ou simplement le nom de votre entreprise."
   },
   {
@@ -145,7 +145,7 @@ module.exports = [
     metaTitle: 'Référencement Google à Abidjan : être trouvé par vos clients — Code A-Z',
     metaDescription: "Aidez vos clients à vous trouver sur Google : pages claires, site rapide, contenus utiles et statistiques. Référencement naturel à Abidjan, devis gratuit.",
     h1: 'Être là quand vos clients <em>cherchent</em>',
-    lede: "Quelqu'un tape votre métier et votre ville sur Google. Il a besoin de vous maintenant. S'il ne vous voit pas, il appelle un concurrent, et vous ne le saurez jamais. Le référencement aide votre site à faire partie des réponses.",
+    lede: "Quelqu'un tape votre métier et votre ville sur Google. Il a besoin de vous maintenant. S'il ne vous voit pas, il appelle un concurrent, et vous ne le saurez jamais. Nous savons ce que Google attend d'un site, et nous le faisons dans les règles, sans raccourci.",
     facts: [['Inclus dans chaque site', 'une préparation pour Google dès la formule Starter'], ['Poussé en Business', 'avec un blog et des statistiques de visites'], ['Site existant', 'sur devis, après un regard sur votre site']],
     visual: { type: 'search' },
     problemTitle: "Ce que vous perdez en restant invisible",
@@ -184,7 +184,7 @@ module.exports = [
     ],
     posts: ['pourquoi-un-site-lent-vous-coute-des-clients', 'optimiser-site-web-reponses-chatgpt-gemini'],
     message: "Bonjour, je souhaite être mieux trouvé sur Google. Mon site ou mon activité : ",
-    ctaTitle: 'Envoyez-nous votre site',
+    ctaTitle: 'Vos clients cherchent. Montrez-vous.',
     ctaText: "Pas encore de site ? Dites-nous votre métier et votre ville. Nous vous répondons avec un premier avis, gratuit."
   },
   {
@@ -193,7 +193,7 @@ module.exports = [
     metaTitle: "Ouvrir un compte Google Play Console ou Apple Developer — Code A-Z",
     metaDescription: "Accompagnement pour ouvrir votre compte Google Play Console ou Apple Developer, à votre nom, et préparer la publication de votre application. Dès {min} FCFA.",
     h1: "Votre application sur les stores, <em>à votre nom</em>",
-    lede: "Une application que personne ne peut installer ne rapporte rien. Google et Apple vérifient votre identité, votre entreprise et votre dossier : nous vous guidons pour éviter les erreurs qui font perdre des semaines.",
+    lede: "Une application que personne ne peut installer ne rapporte rien. Google et Apple vérifient votre identité, votre entreprise et votre dossier : nous connaissons le parcours, ses pièges et ses exigences, et nous vous guidons d'un bout à l'autre.",
     facts: [['À partir de {min} FCFA', 'hors frais officiels de Google et d\'Apple'], ['Votre compte', 'vous restez propriétaire de l\'application et des revenus'], ['Aucun mot de passe', 'nous ne vous le demandons jamais']],
     visual: { type: 'stores' },
     problemTitle: "Ce que chaque semaine d'attente vous coûte",
@@ -229,7 +229,7 @@ module.exports = [
     faq: [["Je n'ai pas encore d'application. Pouvez-vous la créer ?", "Oui, c'est un service à part. Nous construisons l'application, puis nous vous accompagnons pour ouvrir vos comptes et la publier."]],
     related: 'application-sur-mesure',
     message: "Bonjour, je souhaite publier une application sur Google Play ou l'App Store. Mon projet : ",
-    ctaTitle: 'Où en est votre application ?',
+    ctaTitle: 'Votre application mérite d\'être publiée',
     ctaText: "Dites-nous si elle est prête, en cours ou encore à l'état d'idée. Nous vous indiquons la première démarche à faire."
   }
 ];

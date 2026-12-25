@@ -113,6 +113,7 @@ const PROJECTS = [
   },
   {
     id: "cabinet-kouadio",
+    page: true, // page complète : content/realisations.js
     title: "Cabinet Kouadio & Associés",
     category: "web",
     categoryLabel: "Site pour cabinet d'avocats",
@@ -157,6 +158,7 @@ const PROJECTS = [
   },
   {
     id: "kora-maison",
+    page: true, // page complète : content/realisations.js
     title: "Kôra Maison",
     category: "web",
     categoryLabel: "Boutique en ligne avec paiement Mobile Money",
@@ -399,6 +401,7 @@ const PROJECTS = [
   },
   {
     id: "budget-flow",
+    page: true, // page complète : content/realisations.js
     title: "Budget Flow",
     category: "app",
     categoryLabel: "Application mobile",
@@ -459,6 +462,7 @@ const PROJECTS = [
   // Colone 2 (3 projets) il reste 1
   {
     id: "in-staff-deco",
+    page: true, // page complète : content/realisations.js
     title: "I.N: Staff Deco",
     category: "web",
     categoryLabel: "Site vitrine",

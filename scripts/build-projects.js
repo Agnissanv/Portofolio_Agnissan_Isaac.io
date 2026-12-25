@@ -66,8 +66,12 @@ function fullPage(p, c) {
   const url = `${SITE_URL}/projet/${p.id}.html`;
   const og = p.thumb.replace(/-thumb\.webp$/, '-og.jpg');
   const post = c.post && JSON.parse(fs.readFileSync(path.join(ROOT, 'blog', 'posts.json'), 'utf-8')).find((x) => x.slug === c.post);
+  const link = /^https?:/.test(p.link) ? p.link : '/' + p.link.replace(/^\//, '');
+  const apk = /\.apk$/.test(link);
+  const phone = ([s, a], lazy = true) => { const raw = /\/app\//.test(s); return `<img class="${raw ? 'pj-raw' : 'pj-phone'}" src="/${s}" alt="${attr(a)}" ${raw ? 'width="610" height="1280"' : 'width="440" height="756"'}${lazy ? ' loading="lazy"' : ''}>`; };
+  const more = [...(post ? [[`/blog/${post.slug}.html`, post.title]] : []), ...(c.next || []).filter((id) => PAGES[id]).map((id) => [`/projet/${id}.html`, 'Voir aussi : ' + PROJECTS.find((x) => x.id === id).title]), ['/index.html#portfolio', 'Voir toutes les réalisations']];
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'CreativeWork', name: p.title, description: c.metaDescription, url, inLanguage: 'fr', image: `${SITE_URL}/${og}`, dateCreated: p.year, creator: { '@id': SITE_URL + '/#org' }, about: p.categoryLabel, sameAs: p.link },
+    { '@type': 'CreativeWork', name: p.title, description: c.metaDescription, url, inLanguage: 'fr', image: `${SITE_URL}/${og}`, dateCreated: p.year, creator: { '@id': SITE_URL + '/#org' }, about: p.categoryLabel, ...(/^https/.test(p.link) ? { sameAs: p.link } : {}) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: 'Réalisations', item: SITE_URL + '/#portfolio' }, { '@type': 'ListItem', position: 3, name: p.title, item: url }] }
   ] };
   const text = `<main id="main">
@@ -79,13 +83,13 @@ function fullPage(p, c) {
     <p class="sv-lede">${c.lede}</p>
     <div class="sv-actions">
       <a href="${wa(c.message)}" target="_blank" rel="noopener" class="btn btn-primary">Parler de mon projet</a>
-      <a href="${p.link}" target="_blank" rel="noopener" class="btn-arrow">Voir ${p.title} en ligne <span class="circle">${arrow}</span></a>
+      <a href="${link}"${apk ? ' download' : ' target="_blank" rel="noopener"'} class="btn-arrow">${c.linkText || `Voir ${p.title} en ligne`} <span class="circle">${arrow}</span></a>
     </div>
   </div>
-  <div class="sv-visual pj-hero">
+  ${c.hero.phones ? `<div class="sv-visual pj-phones pj-hero-phones">${c.hero.phones.map((x) => phone(x, false)).join('')}</div>` : `<div class="sv-visual pj-hero">
     <div class="sv-win"><div class="sv-bar"><i></i><i></i><i></i></div><img src="/${c.hero.main}" alt="${attr(c.hero.mainAlt)}" fetchpriority="high"></div>
-    <img class="pj-phone" src="/${c.hero.phone}" alt="${attr(c.hero.phoneAlt)}" width="440" height="756">
-  </div>
+    ${phone([c.hero.phone, c.hero.phoneAlt], false)}
+  </div>`}
 </header>
 
 <div class="container">
@@ -102,7 +106,7 @@ function fullPage(p, c) {
     <h2>${c.choicesTitle}</h2>
     ${c.choices.map((x) => `<div class="pj-row">
       <div class="pj-text"><h3>${x.title}</h3><p>${x.text}</p></div>
-      <figure>${x.phones ? `<div class="pj-phones">${x.phones.map(([s, a]) => `<img class="pj-phone" src="/${s}" alt="${attr(a)}" width="440" height="756" loading="lazy">`).join('')}</div>` : `<img class="pj-shot" src="/${x.image}" alt="${attr(x.alt)}" width="1440" height="900" loading="lazy">`}${x.caption ? `<figcaption>${x.caption}</figcaption>` : ''}</figure>
+      <figure>${x.phones ? `<div class="pj-phones">${x.phones.map((y) => phone(y)).join('')}</div>` : `<img class="pj-shot" src="/${x.image}" alt="${attr(x.alt)}" width="1440" height="900" loading="lazy">`}${x.caption ? `<figcaption>${x.caption}</figcaption>` : ''}</figure>
     </div>`).join('\n    ')}
   </div>
 </section>
@@ -110,12 +114,12 @@ function fullPage(p, c) {
 <section class="sv-section container">
   <h2>${c.gainsTitle}</h2>
   <div class="sv-gains">${c.gains.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
-  <div class="sv-note pj-status"><h3>${c.statusTitle}</h3><p>${c.status}</p></div>
+  ${c.status ? `<div class="sv-note pj-status"><h3>${c.statusTitle}</h3><p>${c.status}</p></div>` : ''}${c.quote ? `<figure class="pj-quote"><blockquote>« ${c.quote.text} »</blockquote><figcaption><strong>${c.quote.name}</strong> ${c.quote.role}</figcaption></figure>` : ''}
 </section>
 
 <section class="sv-section sv-band">
   <div class="container">
-    <div class="sv-title"><h2>${c.youTitle}</h2><p>${c.youIntro}</p></div>
+    <div class="sv-title"><h2>${c.youTitle || 'Et dans votre activité ?'}</h2><p>${c.youIntro}</p></div>
     <ul class="sv-links pj-you">${c.you.map(([t, d, href]) => `<li><a href="${href}"><span><strong>${t}</strong><small>${d}</small></span>${arrow}</a></li>`).join('')}</ul>
   </div>
 </section>
@@ -130,11 +134,11 @@ function fullPage(p, c) {
     <a href="/contact.html" class="btn btn-outline">Utiliser le formulaire</a>
   </div>
 </section>
-${post ? `
+
 <section class="sv-section container sv-tight">
   <h2>Pour aller plus loin</h2>
-  <ul class="sv-links"><li><a href="/blog/${post.slug}.html"><strong>${post.title}</strong>${arrow}</a></li><li><a href="/index.html#portfolio"><strong>Voir les autres réalisations</strong>${arrow}</a></li></ul>
-</section>` : ''}
+  <ul class="sv-links">${more.map(([h, t]) => `<li><a href="${h}"><strong>${t}</strong>${arrow}</a></li>`).join('')}</ul>
+</section>
 </main>`;
 
   return `<!DOCTYPE html>
