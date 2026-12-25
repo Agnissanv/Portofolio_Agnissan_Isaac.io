@@ -1,8 +1,8 @@
 // ============================================================
 // Code A-Z — contenu des pages de services
 // Une entrée = une page services/<slug>.html (générée par scripts/build-services.js).
-// Les prix, les étapes et une partie des questions viennent de index.html :
-// ils ne sont pas recopiés ici. {min} = premier prix de la grille de l'accueil.
+// Les prix, les étapes et une partie des questions viennent de tarifs.html et a-propos.html :
+// ils ne sont pas recopiés ici. {min} = premier prix de la grille de tarifs.html.
 // ============================================================
 module.exports = [
   {
@@ -215,6 +215,7 @@ module.exports = [
     note: "Apple et Google décident seuls d'ouvrir un compte et d'accepter une application. Nous préparons votre dossier avec soin, mais nous ne pouvons garantir ni l'acceptation, ni les délais.",
     pricing: 'stores',
     pricingTitle: "Combien coûte l'accompagnement ?",
+    planMessage: "Bonjour, je souhaite l'offre « {plan} » pour publier mon application. Mon projet : ",
     pricingIntro: "Nos honoraires sont séparés des frais officiels, que vous payez directement à Google et à Apple.",
     steps: [
       ['On échange', "Vous nous présentez votre application et votre situation. C'est gratuit et sans engagement."],

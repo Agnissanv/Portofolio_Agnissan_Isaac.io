@@ -1,8 +1,8 @@
 // ============================================================
 // Code A-Z — build-services.js
 // Génère services/<slug>.html à partir de content/services.js.
-// Les prix, les étapes et les questions communes sont lus dans index.html :
-// il suffit de les modifier sur l'accueil, puis de lancer npm run build.
+// Les prix, les étapes et les questions communes sont lus dans tarifs.html et a-propos.html :
+// il suffit de les modifier là-bas, puis de lancer npm run build.
 // Usage : node scripts/build-services.js
 // ============================================================
 const fs = require('fs');
@@ -15,12 +15,13 @@ const WA = 'https://wa.me/2250546797258?text=';
 const SERVICES = require('../content/services.js');
 const PROJECTS = require('../js/projects-data.js');
 const POSTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'blog', 'posts.json'), 'utf-8'));
-const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8').replace(/\r\n/g, '\n');
+const lire = (f) => fs.readFileSync(path.join(ROOT, f), 'utf-8').replace(/\r\n/g, '\n');
+const index = lire('tarifs.html') + lire('a-propos.html'); // prix et questions + étapes
 
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const attr = (s) => strip(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const wa = (msg) => WA + encodeURIComponent(msg).replace(/'/g, '%27');
-const need = (v, what) => { if (!v) throw new Error('build-services : introuvable dans index.html : ' + what); return v; };
+const need = (v, what) => { if (!v) throw new Error('build-services : introuvable dans tarifs.html ou a-propos.html : ' + what); return v; };
 const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -29,7 +30,7 @@ const typo = (html) => html.replace(/(<body>)([\s\S]*?)(<script>)/, (m, a, body,
   .replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
   .replace(/D-U-N-S/g, '<span class="nb">D-U-N-S</span>')) + z);
 
-// ---------- Lecture de l'accueil ----------
+// ---------- Lecture des pages Tarifs et À propos ----------
 function panel(key) {
   const start = index.indexOf(`<div class="pricing-panel${key === 'web' ? ' active' : ''}" data-panel="${key}">`);
   need(start >= 0, 'grille de prix ' + key);
@@ -55,10 +56,8 @@ function planLinks(html, s) {
   return html.split('<div class="price-card').map((card, i) => {
     if (!i) return card;
     const plan = strip((card.match(/class="plan">([\s\S]*?)<\/div>/) || [])[1] || '');
-    return card.replace(/<a href="#contact"([^>]*)>/, (m, rest) => {
-      const own = rest.match(/ data-message="([^"]*)"/);
-      const msg = own ? own[1] : s.planMessage.replace('{plan}', plan);
-      return `<a href="${wa(msg)}" target="_blank" rel="noopener"${rest.replace(/ data-message="[^"]*"/, '')}>`;
+    return card.replace(/<a href="\/contact\.html[^"]*"([^>]*)>/, (m, rest) => {
+      return `<a href="${wa(s.planMessage.replace('{plan}', plan))}" target="_blank" rel="noopener"${rest}>`;
     });
   }).join('<div class="price-card').replace(/ reveal/g, '');
 }
@@ -157,28 +156,7 @@ function page(s) {
 <body>
 <a href="#main" class="skip-link">Aller au contenu</a>
 
-<nav class="site-nav" aria-label="Navigation principale">
-  <a href="/index.html#hero" class="logo">
-    <img class="logo-light" src="/images/Code_A-Z_Logo-no-bg.webp" alt="Code A-Z — retour à l'accueil">
-    <img class="logo-dark" src="/images/Code_A-Z_Logo-no-bg2.webp" alt="Code A-Z — retour à l'accueil">
-  </a>
-  <div class="nav-links">
-    <a href="/index.html#about">À propos</a>
-    <a href="/index.html#services" class="active">Services</a>
-    <a href="/index.html#portfolio">Portfolio</a>
-    <a href="/index.html#tarifs">Tarifs</a>
-    <a href="/blog.html">Blog</a>
-    <a href="/emploi/index.html">Emplois</a>
-  </div>
-  <div class="nav-cta">
-    <a href="/index.html#contact" class="btn btn-outline btn-sm">Discutons</a>
-    <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
-      <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-    </button>
-    <button class="nav-burger" id="burgerBtn" type="button" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
+<nav class="site-nav"></nav>
 
 <main id="main">
 
@@ -242,14 +220,14 @@ ${s.posts ? `
   <h2>À lire sur le blog</h2>
   <ul class="sv-links">${s.posts.map((x) => need(POSTS.find((p) => p.slug === x), 'article ' + x)).map((p) => `<li><a href="/blog/${p.slug}.html"><strong>${p.title}</strong>${arrow}</a></li>`).join('')}</ul>
 </section>` : ''}
-<section class="container sv-cta" id="contact">
+<section class="container cta-band" id="contact">
   <div>
     <h2>${s.ctaTitle}</h2>
     <p>${s.ctaText}</p>
   </div>
-  <div class="sv-cta-actions">
+  <div class="cta-band-actions">
     <a href="${wa(s.message)}" target="_blank" rel="noopener" class="btn btn-primary">Écrire sur WhatsApp</a>
-    <a href="/index.html#contact" class="btn btn-outline">Utiliser le formulaire</a>
+    <a href="/contact.html" class="btn btn-outline">Utiliser le formulaire</a>
   </div>
 </section>
 
@@ -260,17 +238,7 @@ ${s.posts ? `
 
 </main>
 
-<footer>
-  <div class="container footer-bottom">
-    <span>&copy; 2026 Code A-Z. Tous droits réservés.</span>
-    <div class="footer-legal">
-      <a href="/politique-confidentialite.html">Politique de confidentialité</a>
-      <a href="/conditions-utilisation.html">Conditions d'utilisation</a>
-      <a href="/politique-cookies.html">Cookies</a>
-      <button type="button" data-cookie-settings>Gérer les cookies</button>
-    </div>
-  </div>
-</footer>
+<footer></footer>
 
 <script>
   document.getElementById('themeToggle').addEventListener('click', () => {

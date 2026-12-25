@@ -183,11 +183,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ---------- Filtres : type + secteur, « Voir plus », lien partageable ----------
     const PAGE_SIZE = 12;
+    const FIRST = Number(grid.dataset.first) || PAGE_SIZE; // l'accueil n'en montre que 6 au départ
     const cards = [...document.querySelectorAll('.project-card')];
     const projectById = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
     const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const state = { type: 'all', sector: null, shown: PAGE_SIZE };
+    const state = { type: 'all', sector: null, shown: FIRST };
 
     const sectorCount = {};
     PROJECTS.forEach(p => (p.sectors || []).forEach(s => { sectorCount[s] = (sectorCount[s] || 0) + 1; }));
@@ -263,19 +264,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     typeBtns.forEach(btn => btn.addEventListener('click', () => {
-      state.type = btn.dataset.filter; state.shown = PAGE_SIZE; apply();
+      state.type = btn.dataset.filter; state.shown = FIRST; apply();
     }));
     moreBtn.addEventListener('click', () => { state.shown += PAGE_SIZE; apply(); });
     sectorToggle.addEventListener('click', () => setPanel(sectorPanel.hidden));
     sectorActive.addEventListener('click', (e) => {
-      if (e.target.closest('.sector-tag')) { state.sector = null; state.shown = PAGE_SIZE; apply(); }
+      if (e.target.closest('.sector-tag')) { state.sector = null; state.shown = FIRST; apply(); }
     });
     sectorFamilies.addEventListener('click', (e) => {
       const chip = e.target.closest('.sector-chip');
       if (!chip) return;
       const s = sectorBySlug[chip.dataset.sector];
       state.sector = state.sector === s ? null : s;
-      state.shown = PAGE_SIZE;
+      state.shown = FIRST;
       setPanel(false);
       apply();
       sectorToggle.focus({ preventScroll: true });
@@ -342,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const techHtml = p.isCollection ? '' : `<div class="modal-tech">${p.tech.map(t => `<span class="chip">${t}</span>`).join('')}</div>`;
       let actionHtml;
       if (p.isCollection) {
-        actionHtml = `<a href="#contact" class="btn btn-primary">Discuter d'un projet similaire →</a>`;
+        actionHtml = `<a href="/contact.html" class="btn btn-primary">Discuter d'un projet similaire →</a>`;
       } else if (p.isDownload) {
         const badgesHtml = p.trustBadges ? `
           <div class="trust-badges">
@@ -433,12 +434,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     modalBox.addEventListener('click', (e) => {
-      if (e.target.closest('.modal-actions a[href="#contact"]')) {
-        // Le lien mène à #contact : on libère l'adresse de la fiche sans revenir en arrière
-        history.replaceState(null, '', location.pathname + location.search);
-        hideModal();
-        return;
-      }
       const clickedImg = e.target.closest('.modal-gallery img');
       if (clickedImg) {
         const galleryEl = clickedImg.closest('.modal-gallery');
@@ -520,7 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const data = await res.json();
         if (data.success) {
-          status.textContent = '✓ Message envoyé — je reviens vers vous sous 24h.';
+          status.textContent = '✓ Message envoyé — nous revenons vers vous sous 24 h.';
           status.className = 'ok show';
           submitBtn.textContent = 'Envoyé ✓';
           submitBtn.classList.add('success');
@@ -545,22 +540,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- Offres « stores » : ouverture de l'onglet et message pré-rempli ---------- */
-  document.querySelectorAll('[data-open-pricing]').forEach(link => {
-    link.addEventListener('click', () => {
-      const tab = document.querySelector(`[data-pricing="${link.dataset.openPricing}"]`);
-      if (tab) tab.click();
+  /* ---------- Contact : message pré-rempli selon la formule choisie (contact.html?formule=web-2) ---------- */
+  const FORMULES = {
+    web: ['un site web', ['Starter', 'Business', 'Elite']],
+    design: ['du design graphique', ['Visuel simple', 'Identité de base', 'Identité de marque complète']],
+    app: ['une application', ['Starter', 'Business', 'Elite']],
+    stores: ['la publication sur les stores', ['Décollage Android', 'Présence Apple', 'Double Store · Prêt à publier']]
+  };
+  const wanted = (new URLSearchParams(location.search).get('formule') || '').match(/^(web|design|app|stores)-([1-3])$/);
+  if (wanted) {
+    const [what, plans] = FORMULES[wanted[1]];
+    ['message', 'quickMessage'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !el.value.trim()) el.value = `Bonjour, la formule « ${plans[wanted[2] - 1]} » pour ${what} m'intéresse. Mon activité : `;
     });
-  });
-  const prefillTargets = [document.getElementById('message'), document.getElementById('quickMessage')].filter(Boolean);
-  prefillTargets.forEach(el => el.addEventListener('input', () => { delete el.dataset.prefill; }));
-  document.querySelectorAll('[data-message]').forEach(link => {
-    link.addEventListener('click', () => {
-      prefillTargets.forEach(el => {
-        if (!el.value.trim() || el.dataset.prefill === '1') { el.value = link.dataset.message; el.dataset.prefill = '1'; }
-      });
-    });
-  });
+  }
 
   /* ---------- Filtre des tarifs ---------- */
   const pricingBtns = document.querySelectorAll('[data-pricing]');
@@ -574,6 +568,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
+
+  // Lien direct vers une grille : tarifs.html#web, #design, #app ou #stores
+  const openPricing = () => {
+    const tab = [...pricingBtns].find(b => '#' + b.dataset.pricing === location.hash);
+    if (tab) { tab.click(); document.getElementById('tarifs').scrollIntoView(); }
+  };
+  if (pricingBtns.length) { openPricing(); window.addEventListener('hashchange', openPricing); }
 
   /* ---------- Bouton retour en haut ---------- */
   const backToTop = document.createElement('button');
@@ -623,7 +624,7 @@ document.querySelectorAll('.faq-entry').forEach(entry => {
     const foot = el('div', 'fp-foot');
     const next = el('button', 'btn btn-outline btn-sm', 'Question suivante \u2192'); next.type = 'button';
     const ask = el('span'); ask.append('Une autre question ? ');
-    const contact = document.createElement('a'); contact.href = '#contact'; contact.textContent = 'Écrivez-nous';
+    const contact = document.createElement('a'); contact.href = '/contact.html'; contact.textContent = 'Écrivez-nous';
     ask.append(contact);
     foot.append(next, ask);
     panel.append(body, foot);

@@ -60,4 +60,4 @@ Remplacer toutes les images d'un site n'est pas nécessaire du jour au lendemain
 
 ---
 
-*Vous voulez qu'on regarde ensemble quelles images de votre site méritent d'être remplacées en priorité ? [Discutons-en](/index.html#contact).*
+*Vous voulez qu'on regarde ensemble quelles images de votre site méritent d'être remplacées en priorité ? [Discutons-en](/contact.html).*

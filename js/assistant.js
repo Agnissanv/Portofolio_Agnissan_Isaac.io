@@ -127,7 +127,7 @@
     }
     if (e.id === 'page-contact') {
       var act = $('div', 'asst-actions');
-      [['WhatsApp', 'https://wa.me/2250546797258?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20avec%20Code%20A-Z.'], ['Appeler', 'tel:+2250546797258'], ['E-mail', 'mailto:contact.codeaz@gmail.com'], ['Formulaire', '/#contact']].forEach(function (x) {
+      [['WhatsApp', 'https://wa.me/2250546797258?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20avec%20Code%20A-Z.'], ['Appeler', 'tel:+2250546797258'], ['E-mail', 'mailto:contact.codeaz@gmail.com'], ['Formulaire', '/contact.html']].forEach(function (x) {
         var a = $('a', 'asst-btn', x[0]); a.href = x[1]; if (/^https/.test(x[1])) { a.target = '_blank'; a.rel = 'noopener'; } act.appendChild(a);
       });
       b.appendChild(act);
@@ -144,7 +144,7 @@
       if (res.answers.some(function (a) { return a.type === 'price'; })) {
         var cta = res.answers.length > 1 ? 'Pour un chiffrage précis, parlons-en : c’est gratuit et sans engagement. 😊' : 'Pour un chiffrage précis, c’est gratuit et sans engagement. 😊';
         say(cta);
-        cards([{ type: 'page', title: 'Tarifs complets', url: '/#tarifs' }, { type: 'page', title: 'Demander un devis', url: '/#contact' }]);
+        cards([{ type: 'page', title: 'Tarifs complets', url: '/tarifs.html' }, { type: 'page', title: 'Demander un devis', url: '/contact.html' }]);
       } else { cards(res.cards); }
       if (res.confidence === 'medium') offerAI(text);
       return true;
@@ -208,7 +208,7 @@
 
   function contactButtons() {
     var act = $('div', 'asst-actions');
-    [['WhatsApp', 'https://wa.me/2250546797258?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20avec%20Code%20A-Z.'], ['Appeler', 'tel:+2250546797258'], ['E-mail', 'mailto:contact.codeaz@gmail.com'], ['Formulaire', '/#contact']].forEach(function (x) {
+    [['WhatsApp', 'https://wa.me/2250546797258?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20avec%20Code%20A-Z.'], ['Appeler', 'tel:+2250546797258'], ['E-mail', 'mailto:contact.codeaz@gmail.com'], ['Formulaire', '/contact.html']].forEach(function (x) {
       var a = $('a', 'asst-btn', x[0]); a.href = x[1]; if (/^https/.test(x[1])) { a.target = '_blank'; a.rel = 'noopener'; } act.appendChild(a);
     });
     el.log.appendChild(act); scrollDown();

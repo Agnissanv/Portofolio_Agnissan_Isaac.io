@@ -67,4 +67,4 @@ Ces trois outils ne sont qu'une partie de tout ce qui existe aujourd'hui. Sur **
 
 ---
 
-*Vous avez testé un générateur de site par IA pour votre activité et vous cherchez un avis extérieur, ou vous préférez un site pensé spécifiquement pour votre besoin, avec le code qui vous appartient entièrement ? [Discutons-en](/index.html#contact).*
+*Vous avez testé un générateur de site par IA pour votre activité et vous cherchez un avis extérieur, ou vous préférez un site pensé spécifiquement pour votre besoin, avec le code qui vous appartient entièrement ? [Discutons-en](/contact.html).*

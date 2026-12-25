@@ -43,6 +43,19 @@ ${p.link ? `<p><a href="${esc(p.link)}">${esc(p.linkLabel || 'Voir le projet')}<
 </article>`).join('\n')}
 </noscript>`);
 
+// --- Accueil : aperçu des prix, lu dans tarifs.html (premier prix de chaque grille) ---
+const tarifs = fs.readFileSync(path.join(ROOT, 'tarifs.html'), 'utf-8');
+inject('index.html', 'prix', [
+  ['web', 'Site web', 'Domaine et hébergement inclus la première année'],
+  ['design', 'Logo et design', 'Logo, flyer, affiche ou image de marque'],
+  ['app', 'Application', 'Une première version utilisable, puis des fonctions en plus'],
+  ['stores', 'Google Play et App Store', "Ouverture de vos comptes, hors frais officiels"]
+].map(([key, title, text]) => {
+  const amount = (tarifs.split(`data-panel="${key}"`)[1] || '').match(/class="amount">\s*(\d[\d\s]*\d)/);
+  if (!amount) throw new Error('build-static : prix introuvable dans tarifs.html : ' + key);
+  return `<a href="/tarifs.html#${key}"><h3>${title}</h3><p>${text}</p><strong><small>à partir de</small>${amount[1]} FCFA</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`;
+}).join('\n'));
+
 // --- Blog ---
 const posts = readJson('blog/posts.json');
 inject('blog.html', 'posts', `<noscript>

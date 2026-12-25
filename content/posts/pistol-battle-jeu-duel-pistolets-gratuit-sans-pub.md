@@ -190,4 +190,4 @@ Le jeu est conseillé à partir de 13 ans. Il met en scène des pistolets dessin
 
 ---
 
-*Prêt à relever le défi ? [Jouez gratuitement à Pistol Battle](/pistol-battle/jouer/index.html), notre jeu de duel de pistolets, directement dans votre navigateur. Et si vous avez un projet de jeu, d'application ou de site web, [discutons-en](/index.html#contact).*
+*Prêt à relever le défi ? [Jouez gratuitement à Pistol Battle](/pistol-battle/jouer/index.html), notre jeu de duel de pistolets, directement dans votre navigateur. Et si vous avez un projet de jeu, d'application ou de site web, [discutons-en](/contact.html).*

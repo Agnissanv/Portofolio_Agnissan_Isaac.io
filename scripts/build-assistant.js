@@ -28,7 +28,7 @@ const entries = [];
 const add = (e) => entries.push(Object.assign({ keywords: '' }, e));
 
 const persona = readJson('assistant/persona.json');
-const index = read('index.html');
+const index = read('index.html') + read('tarifs.html') + read('a-propos.html');
 
 // ---------------------------------------------------------------- Tarifs (index.html)
 const PANEL_LABEL = { web: 'développement web (sites)', design: 'design graphique', app: 'applications', stores: 'comptes développeurs Google Play et App Store' };
@@ -52,8 +52,8 @@ panels.forEach((block) => {
   const note = [...block.matchAll(/class="pricing-note[^"]*">([\s\S]*?)<\/p>/g)].map((m) => clean(m[1])).join(' ');
   const addons = clean((block.match(/class="addons[^"]*">([\s\S]*?)<\/ul>/) || [])[1]);
   const text = plans.map((p) => `${p.plan} — ${p.amount} : ${p.desc} Inclus : ${p.items.slice(0, 5).join(', ')}.`).join(' ') + (addons ? ' ' + addons + '.' : '') + (note ? ' ' + note : '');
-  if (key === 'web' && note) add({ id: 'info-hebergement', type: 'faq', title: 'Hébergement et nom de domaine', text: note, url: '/#tarifs', keywords: 'hebergement nom de domaine renouvellement annee inclus site en ligne' });
-  add({ id: 'prix-' + key, type: 'price', title: `Tarifs : ${PANEL_LABEL[key]}`, text, plans: plans.map((p) => ({ plan: p.plan, amount: p.amount, desc: p.desc })), note, url: '/#tarifs', keywords: PANEL_KW[key] + ' ' + plans.map((p) => p.plan).join(' ') });
+  if (key === 'web' && note) add({ id: 'info-hebergement', type: 'faq', title: 'Hébergement et nom de domaine', text: note, url: '/tarifs.html', keywords: 'hebergement nom de domaine renouvellement annee inclus site en ligne' });
+  add({ id: 'prix-' + key, type: 'price', title: `Tarifs : ${PANEL_LABEL[key]}`, text, plans: plans.map((p) => ({ plan: p.plan, amount: p.amount, desc: p.desc })), note, url: '/tarifs.html', keywords: PANEL_KW[key] + ' ' + plans.map((p) => p.plan).join(' ') });
 });
 
 // ---------------------------------------------------------------- FAQ (index.html)
@@ -61,12 +61,12 @@ panels.forEach((block) => {
   const q = clean(m[1]);
   const extra = [[/temps|d[ée]lai/i, 'delai duree livraison rapide combien de temps'], [/satisfait/i, 'remboursement garantie insatisfait probleme'], [/vraiment [àa] moi|appartient/i, 'propriete appartient proprietaire droits code source domaine hebergement'], [/pay|avance/i, 'acompte paiement avance 50 pourcent solde'], [/modifier|moi-m[êe]me/i, 'modifier autonome autonomie formation prise en main'], [/hors de|l.international/i, 'etranger international distance afrique diaspora']]
     .filter(([re]) => re.test(q)).map(([, k]) => k).join(' ');
-  add({ id: 'faq-' + i, type: 'faq', title: q, text: clean(m[2]), url: '/#faq', keywords: 'question faq ' + extra });
+  add({ id: 'faq-' + i, type: 'faq', title: q, text: clean(m[2]), url: '/tarifs.html#faq', keywords: 'question faq ' + extra });
 });
 
 // ---------------------------------------------------------------- Méthode et services
 [...index.matchAll(/<div class="process-step">[\s\S]*?<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
-  add({ id: 'etape-' + i, type: 'process', title: `Étape ${i + 1} : ${clean(m[1])}`, text: clean(m[2]), url: '/#methode', keywords: 'methode etape processus deroulement comment ca se passe projet demarche' });
+  add({ id: 'etape-' + i, type: 'process', title: `Étape ${i + 1} : ${clean(m[1])}`, text: clean(m[2]), url: '/a-propos.html#methode', keywords: 'methode etape processus deroulement comment ca se passe projet demarche' });
 });
 [...index.matchAll(/<div class="service-card">[\s\S]*?<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].forEach((m, i) => {
   add({ id: 'service-' + i, type: 'service', title: clean(m[1]), text: clean(m[2]), url: '/#services', keywords: 'service prestation offre que faites-vous' });
@@ -81,12 +81,12 @@ require('../content/services.js').forEach((s) => {
 
 // ---------------------------------------------------------------- Pages du site (texte écrit à la main, stable)
 const pages = [
-  { id: 'page-apropos', title: "Qui est Code A-Z", url: '/#about', text: "Code A-Z est une agence de développement web et de design d'interface basée à Abidjan, fondée par Agnissan Isaac. Une équipe de développeurs, designers et commerciaux collabore sur chaque projet : sites sur mesure, rapides et sobres, applications et identité visuelle.", keywords: 'qui agence equipe fondateur agnissan isaac derriere presentation a propos abidjan histoire' },
-  { id: 'page-accueil', title: 'Accueil', url: '/', text: "La page d'accueil de Code A-Z : présentation, services, équipe, portfolio, méthode, tarifs, questions fréquentes, avis et contact.", keywords: 'accueil debut presentation agence qui etes-vous a propos' },
+  { id: 'page-apropos', title: "Qui est Code A-Z", url: '/a-propos.html', text: "Code A-Z est une agence de développement web et de design d'interface basée à Abidjan, fondée par Agnissan Isaac. Une équipe de développeurs, designers et commerciaux collabore sur chaque projet : sites sur mesure, rapides et sobres, applications et identité visuelle.", keywords: 'qui agence equipe fondateur agnissan isaac derriere presentation a propos abidjan histoire' },
+  { id: 'page-accueil', title: 'Accueil', url: '/', text: "La page d'accueil de Code A-Z : présentation, services, réalisations, avis et aperçu des prix.", keywords: 'accueil debut presentation agence qui etes-vous a propos' },
   { id: 'page-services', title: 'Services', url: '/#services', text: 'Stratégie digitale, développement front-end, solutions métier sur mesure, SEO, identité visuelle et UX, accessibilité multi-support.', keywords: 'services prestations offre competences' },
   { id: 'page-portfolio', title: 'Portfolio (réalisations)', url: '/#portfolio', text: "Les projets réalisés, filtrables par type (web, design, applications) et par secteur d'activité.", keywords: 'portfolio realisations projets exemples sites references travaux' },
-  { id: 'page-tarifs', title: 'Tarifs', url: '/#tarifs', text: 'Les formules et prix de départ en FCFA pour les sites web, le design graphique et les applications.', keywords: 'tarifs prix cout combien forfait formule devis budget' },
-  { id: 'page-contact', title: 'Contact', url: '/#contact', text: "Formulaire de contact (réponse sous 24 h), adresse e-mail contact.codeaz@gmail.com, téléphone et WhatsApp +225 05 46 79 72 58, LinkedIn.", keywords: 'contact contacter joindre appeler telephone whatsapp mail email ecrire rendez-vous parler projet adresse' },
+  { id: 'page-tarifs', title: 'Tarifs', url: '/tarifs.html', text: 'Les formules et prix de départ en FCFA pour les sites web, le design graphique et les applications.', keywords: 'tarifs prix cout combien forfait formule devis budget' },
+  { id: 'page-contact', title: 'Contact', url: '/contact.html', text: "Formulaire de contact (réponse sous 24 h), adresse e-mail contact.codeaz@gmail.com, téléphone et WhatsApp +225 05 46 79 72 58, LinkedIn.", keywords: 'contact contacter joindre appeler telephone whatsapp mail email ecrire rendez-vous parler projet adresse' },
   { id: 'page-blog', title: 'Blog', url: '/blog.html', text: 'Des articles sur le web, la performance, le design, le métier de développeur et les affaires.', keywords: 'blog articles lire lecture actualites conseils' },
   { id: 'page-emplois', title: 'Emplois', url: '/emploi/index.html', text: "Les postes ouverts chez Code A-Z : développeur front-end, développeur back-end, commercial digital indépendant.", keywords: 'emploi emplois recrutement travail poste candidater candidature rejoindre equipe job freelance' },
   { id: 'page-ressources', title: 'Ressources gratuites', url: '/ressources.html', text: 'Guides gratuits à télécharger pour mieux comprendre le web et bien choisir son prestataire.', keywords: 'ressources gratuit guide ebook telecharger pdf' },

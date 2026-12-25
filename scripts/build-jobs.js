@@ -116,7 +116,7 @@ function jobTemplate(job) {
     <img class="logo-dark" src="../images/Code_A-Z_Logo-no-bg2.webp" alt="Code A-Z">
   </a>
   <div class="nav-links">
-    <a href="../index.html#about">À propos</a>
+    <a href="/a-propos.html">À propos</a>
     <a href="../index.html#portfolio">Portfolio</a>
     <a href="../blog.html">Blog</a>
     <a href="../emploi/index.html" class="active">Emplois</a>
@@ -179,7 +179,7 @@ function jobTemplate(job) {
       <a href="/politique-cookies.html">Cookies</a>
       <button type="button" data-cookie-settings>Gérer les cookies</button>
     </div>
-    <a href="../index.html#contact">Une question ? Contactez-nous →</a>
+    <a href="/contact.html">Une question ? Contactez-nous →</a>
   </div>
 </footer>
 

@@ -32,4 +32,4 @@ Concrètement, si vous êtes commerçant, artisan ou dirigeant de petite structu
 
 ---
 
-*Vous voulez qu'on regarde ensemble comment intégrer l'IA dans votre activité sans exploser votre budget ? [Discutons-en](/index.html#contact).*
+*Vous voulez qu'on regarde ensemble comment intégrer l'IA dans votre activité sans exploser votre budget ? [Discutons-en](/contact.html).*

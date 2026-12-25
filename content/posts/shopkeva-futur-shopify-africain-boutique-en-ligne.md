@@ -76,4 +76,4 @@ Si vous vendez déjà sur les réseaux, le plus simple est de vous faire votre p
 
 ---
 
-*Vous avez, vous aussi, une idée de plateforme pour l'Afrique ? [Parlons-en](/index.html#contact) : le devis est gratuit.*
+*Vous avez, vous aussi, une idée de plateforme pour l'Afrique ? [Parlons-en](/contact.html) : le devis est gratuit.*

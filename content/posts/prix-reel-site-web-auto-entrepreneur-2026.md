@@ -77,4 +77,4 @@ Un prestataire honnête répondra à ces trois questions sans détour. C'est sou
 
 ---
 
-*Vous voulez un chiffrage clair et sans surprise pour votre projet ? [Découvrez nos tarifs](/index.html#tarifs) ou [discutons-en directement](/index.html#contact).*
+*Vous voulez un chiffrage clair et sans surprise pour votre projet ? [Découvrez nos tarifs](/tarifs.html) ou [discutons-en directement](/contact.html).*

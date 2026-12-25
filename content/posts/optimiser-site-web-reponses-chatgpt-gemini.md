@@ -71,4 +71,4 @@ Le GEO n'est pas une discipline à part qu'il faut apprendre de zéro — c'est 
 
 ---
 
-*Vous voulez qu'on revoie ensemble la structure de votre site pour qu'il soit prêt à la fois pour Google et pour les IA génératives ? [Discutons-en](/index.html#contact).*
+*Vous voulez qu'on revoie ensemble la structure de votre site pour qu'il soit prêt à la fois pour Google et pour les IA génératives ? [Discutons-en](/contact.html).*

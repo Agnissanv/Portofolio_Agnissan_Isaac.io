@@ -1,20 +1,9 @@
 /* ==========================================================================
    Code A-Z — nav.js : menu mobile, commun à toutes les pages.
-   - si la page contient déjà #mobileMenu et #burgerBtn (accueil), il les utilise ;
-   - sinon il les crée à partir de MENU.
-   Pour modifier le menu mobile des sous-pages : changer MENU ci-dessous.
+   Il reprend les liens du menu du haut, définis dans scripts/build-layout.js.
    ========================================================================== */
 (function () {
   'use strict';
-  var MENU = [
-    ['À propos', '/index.html#about'],
-    ['Services', '/index.html#services'],
-    ['Portfolio', '/index.html#portfolio'],
-    ['Tarifs', '/index.html#tarifs'],
-    ['Blog', '/blog.html'],
-    ['Emplois', '/emploi/index.html'],
-    ['Contact', '/index.html#contact']
-  ];
   var nav = document.querySelector('nav.site-nav');
   if (!nav) return;
 
@@ -39,15 +28,14 @@
     menu = document.createElement('div');
     menu.id = 'mobileMenu';
     menu.className = 'mobile-menu';
-    var path = location.pathname;
-    MENU.forEach(function (item) {
+    // Mêmes liens que le menu du haut, puis le bouton de devis
+    [].slice.call(nav.querySelectorAll('.nav-links a, .nav-devis')).forEach(function (link) {
       var a = document.createElement('a');
-      a.href = item[1];
-      a.textContent = item[0];
-      if (item[1] === path || (item[0] === 'Services' && path.indexOf('/services/') === 0) || (item[0] === 'Blog' && path.indexOf('/blog/') === 0) || (item[0] === 'Emplois' && path.indexOf('/emploi/') === 0)) {
-        a.className = 'active';
-        if (item[1] === path) a.setAttribute('aria-current', 'page');
-      }
+      a.href = link.getAttribute('href');
+      a.textContent = link.textContent;
+      if (link.classList.contains('nav-devis')) a.className = 'btn btn-primary';
+      else if (link.classList.contains('active')) a.className = 'active';
+      if (link.getAttribute('aria-current')) a.setAttribute('aria-current', 'page');
       menu.appendChild(a);
     });
     nav.parentNode.insertBefore(menu, nav.nextSibling);

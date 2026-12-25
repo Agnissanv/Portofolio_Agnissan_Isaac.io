@@ -242,10 +242,10 @@ function articleTemplate({ post, contentHtml, toc, prev, next, related }) {
     <img class="logo-dark" src="../images/Code_A-Z_Logo-no-bg2.webp" alt="Code A-Z">
   </a>
   <div class="nav-links">
-    <a href="../index.html#about">À propos</a>
+    <a href="/a-propos.html">À propos</a>
     <a href="../index.html#portfolio">Portfolio</a>
     <a href="../blog.html" class="active">Blog</a>
-    <a href="../index.html#contact">Contact</a>
+    <a href="/contact.html">Contact</a>
   </div>
   <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
     <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -322,7 +322,7 @@ function articleTemplate({ post, contentHtml, toc, prev, next, related }) {
       <a href="/politique-cookies.html">Cookies</a>
       <button type="button" data-cookie-settings>Gérer les cookies</button>
     </div>
-    <a href="../index.html#contact">Discuter d'un projet →</a>
+    <a href="/contact.html">Discuter d'un projet →</a>
   </div>
 </footer>
 

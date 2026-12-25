@@ -88,6 +88,6 @@ Oui, mais avec les yeux ouverts. Le business des SaaS n'est ni une arnaque ni un
 
 ---
 
-*Vous avez une idée de SaaS ou de plateforme et vous voulez la transformer en produit concret ? [Découvrez nos formules](/index.html#tarifs) ou [parlons-en directement](/index.html#contact) : le devis est gratuit.*
+*Vous avez une idée de SaaS ou de plateforme et vous voulez la transformer en produit concret ? [Découvrez nos formules](/tarifs.html) ou [parlons-en directement](/contact.html) : le devis est gratuit.*
 
 *Sources principales : [BigIdeasDB, tendances micro-SaaS 2026](https://bigideasdb.com/micro-saas-trends-2026) · [Redwerk, idées de micro-SaaS](https://redwerk.com/blog/micro-saas-ideas-that-print-money/) · [Host0, état du vibe coding 2026](https://host0.ai/blog/state-of-vibe-coding-2026) · [Kolonell, passerelles de paiement en Côte d'Ivoire](https://kolonell.com/en/blog/payment-gateway-cote-divoire-wave-orange-mtn-2026). Les chiffres proviennent de blogs spécialisés et sont des ordres de grandeur, pas des statistiques officielles.*

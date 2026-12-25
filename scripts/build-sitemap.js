@@ -20,6 +20,7 @@ function build() {
 
   // Pages statiques
   urls.push({ loc: `${SITE_URL}/`, lastmod: today, priority: '1.0' });
+  ['tarifs', 'a-propos', 'contact'].forEach(p => urls.push({ loc: `${SITE_URL}/${p}.html`, lastmod: today, priority: '0.9' }));
   urls.push({ loc: `${SITE_URL}/blog.html`, lastmod: today, priority: '0.8' });
   urls.push({ loc: `${SITE_URL}/ressources.html`, lastmod: today, priority: '0.6' });
   urls.push({ loc: `${SITE_URL}/politique-confidentialite.html`, lastmod: today, priority: '0.3' });
