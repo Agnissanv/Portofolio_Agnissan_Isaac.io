@@ -43,6 +43,28 @@ const SECTOR_ALIASES = {
 const PROJECTS = [
   // Colone 1 (3 projets)
   {
+    id: "horizon-comptable",
+    title: "Horizon Comptable Afrique",
+    category: "web",
+    categoryLabel: "Site pour cabinet comptable",
+    year: "2026",
+    tag: "Finance · Cabinet comptable",
+    sectors: ["Cabinet comptable", "Cabinet de conseil"],
+    pitch: "Le site d'un cabinet de conseil comptable et financier à Abidjan, qui part des soucis du chef d'entreprise et le mène droit au rendez-vous.",
+    thumb: "images/projets/dev_web/horizon-comptable/0-thumb.webp",
+    gallery: [
+      "images/projets/dev_web/horizon-comptable/1.webp",
+      "images/projets/dev_web/horizon-comptable/2.webp",
+      "images/projets/dev_web/horizon-comptable/3.webp",
+      "images/projets/dev_web/horizon-comptable/4.webp",
+      "images/projets/dev_web/horizon-comptable/5.webp"
+    ],
+    description: "Site du cabinet Horizon Comptable Afrique, dirigé à Abidjan par Joël Gnan avec son associé Paul M'Bodi Assoma, expert-comptable. La page d'accueil part des situations que vit un chef d'entreprise (échéances fiscales, paie, trésorerie, démarches de création) et montre en face ce que fait le cabinet. Six métiers ont chacun leur page : comptabilité et fiscalité, paie, conseil financier, audit, création d'entreprise et digitalisation avec la facture normalisée électronique (FNE). Un même formulaire permet de poser une question, de demander un rendez-vous ou un devis, avec le choix de la date et du format. Questions fréquentes, assistant qui répond aux visiteurs, WhatsApp en un clic, et tout le site en français et en anglais. Une identité brune et dorée, chaleureuse et sérieuse à la fois.",
+    tech: ["Astro", "GSAP (animations)", "Formulaire de rendez-vous et devis", "Assistant de questions", "Français / anglais", "Responsive design"],
+    link: "https://horizoncomptable.com/",
+    linkLabel: "Découvrir le site"
+  },
+  {
     id: "pistol-battle",
     title: "Pistol Battle",
     category: "app",

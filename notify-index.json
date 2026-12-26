@@ -114,6 +114,12 @@
     "url": "/emploi/developpeur-front-end.html"
   },
   {
+    "key": "project:horizon-comptable",
+    "title": "Nouveau projet au portfolio",
+    "body": "Horizon Comptable Afrique — Site pour cabinet comptable",
+    "url": "/projet/horizon-comptable.html"
+  },
+  {
     "key": "project:pistol-battle",
     "title": "Nouveau projet au portfolio",
     "body": "Pistol Battle — Jeu mobile",
